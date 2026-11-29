@@ -1,0 +1,341 @@
+Prompt Template Library — Research & Data Gathering (copy-paste)
+Replace every {{variable}}. Use public, synthetic or approved data only.
+
+
+######################################################################
+# A. SCOPE
+######################################################################
+
+===== RT-01 · Scope coach: vague request → research question  [Core]  (any chat AI)
+ROLE: You are a senior research analyst.
+CONTEXT: My manager asked: "{{original request}}". The decision it supports:
+{{decision, owner, deadline}}.
+TASK:
+1. Rewrite as ONE focused research question (who, what, where, when).
+2. Break it into 4-6 sub-questions in logical order.
+3. For each: evidence that would answer it, best source types, and what
+   result would change the recommendation.
+4. List what is OUT of scope.
+CONSTRAINTS: Ask me up to 3 clarifying questions first if anything is
+ambiguous.
+
+===== RT-02 · Evidence plan & quality bar  [Core]  (any chat AI)
+For this research question: {{paste}}
+OUTPUT: Table: Sub-question | Evidence needed | Minimum grade (A/B/C) |
+Where to look | Search terms | How I will verify | Time box (min).
+Add a row for "disconfirming evidence": what would prove me wrong.
+
+===== RT-03 · Hypothesis tree + kill criteria  [Advanced]  (any chat AI)
+CONTEXT: Decision: {{decision}}. Question: {{question}}. Known sources:
+{{list}}.
+TASK:
+1. Propose {{4}} competing hypotheses, each a FALSIFIABLE statement pointing
+   to a different action.
+2. For each: evidence that would SUPPORT it, evidence that would REJECT it,
+   best source.
+3. Include at least one hypothesis that an interested party
+   ({{vendor/partner/sponsor}}) would want to be true.
+4. Draft a kill criterion for each: "Drop if …".
+CONSTRAINTS: Do not answer the hypotheses. Rewrite any topic as a claim.
+
+===== RT-04 · Value-of-information ranking  [Advanced]  (any chat AI)
+Hypotheses and open questions: {{paste}}.
+For each question estimate: decision impact if the answer surprises me
+(H/M/L); current uncertainty (H/M/L); cost to answer (minutes + source).
+Rank by (impact x uncertainty) / cost. Return the top {{5}} as a plan that
+fits {{N}} minutes. Flag questions that are interesting but would NOT change
+the decision.
+
+
+######################################################################
+# B. DISCOVER
+######################################################################
+
+===== RT-05 · Primary-source hunter  [Core]  (Perplexity (Search), Gemini, ChatGPT search)
+What is the latest official figure for {{metric}} in {{market}}?
+Give: the number; the "as of" date of the data; the publication date; who
+reported it (organisation + document); a direct link.
+Prefer government, regulator and primary sources; label media and vendor
+sources. Then list other recent figures that differ and explain why
+(date, definition, tracker, scope). Return a table.
+
+===== RT-06 · Search-string builder (bilingual)  [Core]  (any chat AI, then run the strings in Google)
+Rewrite my question into {{6}} Google search strings: {{3}} in English and
+{{3}} in {{local language}}. Use site:, filetype:, exact-phrase quotes,
+minus-terms and date terms. Prioritise {{official domains, e.g. .gov.xx,
+parliament, statistics office, regulator}}.
+Question: {{paste}}
+
+===== RT-07 · Deep Research brief  [Core]  (Gemini Deep Research, ChatGPT deep research, Perplexity Deep Research)
+Research question: {{question}}.
+Scope: {{market first; comparators}}; period {{from-to}}.
+Inclusion: prefer government data, regulators, peer-reviewed studies and
+established industry bodies. Exclusion: {{marketing pages, forums, …}}.
+Label vendor and media sources as such.
+Output: executive summary (5 bullets); evidence table (claim, source, "as
+of" date, publication date, evidence grade A/B/C); contradictions between
+sources; evidence gaps.
+
+===== RT-08 · Triangulation probe + diff  [Advanced]  (paste the probe identically into 3 tools (e.g. Perplexity, Gemini Deep Research, Gemini Notebook web search), then run the diff in any model)
+PROBE (identical in all tools):
+{{factual question}}. Give: value; definition used; "as of" date;
+publication date; organisation + document; link.
+
+DIFF (afterwards, any chat AI):
+Three tools answered the same question: {{paste table}}.
+For each difference classify the most likely cause: "as of" date /
+definition / scope / tracker / error. Name the single check that settles
+it, and which answer belongs in my ledger and why.
+
+===== RT-09 · Suggested-source triage  [Core]  (Gemini Notebook (after "Search the web for new sources"), or any tool that suggests sources)
+Before I import these suggested sources, assess each: {{paste titles/URLs}}.
+Table: Source | Publisher & interest | Date of data | Primary or secondary |
+Likely grade (A/B/C/X) | Import? (Y/N) and why.
+Flag any duplicates that quote the same original.
+
+
+######################################################################
+# C. VERIFY
+######################################################################
+
+===== RT-10 · Claim check (SIFT in a prompt)  [Core]  (Perplexity, Gemini, ChatGPT search)
+Fact-check: "{{claim}}".
+Stop: what exactly is claimed (number, period, definition)?
+Investigate the source: who published it, and what is their interest?
+Find better coverage: what do 2-3 independent, authoritative sources say?
+Trace: find the original data and its "as of" date.
+Verdict: Verified / Partly true / Misleading / False / Unverifiable, with
+links.
+
+===== RT-11 · Citation tracer  [Core]  (any AI with web access, plus your own search)
+This claim cites a source: "{{claim + citation}}".
+1. Does the source exist? Exact title, publisher, date, URL.
+2. Quote the passage that supports the claim, with page/section.
+3. If you cannot find it, say "NOT FOUND". Do not guess or substitute.
+4. Suggest the most authoritative alternative source for the same fact.
+
+===== RT-12 · Atomic claim decomposer  [Advanced]  (any chat AI)
+Break each claim into atomic claims: the smallest independently checkable
+statements (measure, definition, population/scope, period, direction,
+magnitude, attribution).
+OUTPUT: Table: Claim ID | Atomic claim | What would verify it | Best source
+type | Publicly checkable? (Y/N)
+Do NOT verify yet.
+Claims: {{C1 …, C2 …}}
+
+===== RT-13 · Citation forensics  [Advanced]  (any AI with web access, plus Google with exact-phrase search)
+Claim: "{{claim with citation}}".
+Test in order; STOP at the first failure:
+1. Publisher exists and publishes this kind of document?
+2. Document with this EXACT title exists? URL.
+3. The cited location (page/section) exists? What does it say?
+4. The exact statistic appears there? Quote it.
+If any step fails, say "NOT FOUND at step n". Do not substitute a similar
+document or statistic.
+
+===== RT-14 · Plausibility check  [Advanced]  (any chat AI (code-capable is better))
+Verified facts: {{paste ledger rows}}.
+For each claim {{…}}:
+1. What growth rate or volume would make it true? Show the arithmetic.
+2. Compare with the verified run-rate: plausible / implausible / impossible
+   on the stated timeline?
+3. Who benefits if the claim is believed?
+
+===== RT-15 · Why numbers differ (definition reconciler)  [Core]  (any AI with the sources)
+Sources disagree on {{metric}}: {{value A, source A}} vs {{value B,
+source B}}.
+List every possible reason: "as of" date vs publication date; definition
+(e.g. sales vs registrations, installed vs operational); scope (national vs
+regional; subtype vs total); tracker/method; sample; rounding; error.
+Say which reason is most likely given the documents, and the single check
+that would settle it.
+
+
+######################################################################
+# D. SYNTHESISE
+######################################################################
+
+===== RT-16 · Claims audit across sources  [Core]  (Gemini Notebook, Claude with sources)
+Act as a sceptical research analyst. Build a table of every numerical claim
+in these sources: Claim | Source | Period/date | Type of evidence (internal
+data, survey, vendor, newsletter, AI output) | Conflicts with.
+Then list (1) contradictions and the likely reason, and (2) claims that
+cannot be verified from the sources themselves. Cite every row.
+
+===== RT-17 · Comparison matrix  [Core]  (Gemini Notebook, Claude)
+Compare sources {{IDs}} on: {{dimensions}}.
+Matrix: Dimension | what each source says (cited) | agreement (agree /
+partly / conflict) | strongest source | gap.
+Finish with the 3 findings supported by at least two INDEPENDENT sources.
+
+===== RT-18 · Structured extraction schema  [Advanced]  (Gemini Notebook, Claude Project)
+For EACH source fill this schema exactly, with citations:
+source_id | type | author & interest | date of data | date of publication |
+population/scope | method + sample size | key quantitative claims (value +
+period + definition) | weaknesses (selection bias, period mismatch,
+second-hand, self-reported, untraceable, snapshot, definition change) |
+grade (A/B/C/X) + reason
+Then list the weaknesses a busy reader would most likely MISS.
+Do not summarise the sources.
+
+===== RT-19 · Weighted evidence scoring  [Advanced]  (any chat AI or a spreadsheet)
+Candidate findings: {{list}}. Ledger: {{paste rows with grades}}.
+For each finding: supporting sources (count sources that quote the same
+origin ONCE); score A=3, B=2, C=1, X=0; total; has >= 1 A/B source?
+Keep only findings with total >= {{4}} AND >= 1 A/B source; label the rest
+"signal only".
+OUTPUT: Table: Finding | Sources (grade) | Score | A/B present? | Keep?
+
+===== RT-20 · Grounded summary with limits  [Core]  (Gemini Notebook (select sources))
+Using only the selected sources, summarise what we know about {{topic}} in
+5 bullets. After each bullet put the source IDs and a confidence label
+(High/Medium/Low). Then list 3 things the sources do NOT tell us.
+Do not generalise beyond the population each source covers.
+
+===== RT-21 · Cross-model second opinion  [Core]  (a different AI from the one that produced the summary)
+Here is a research summary produced by another AI: {{paste}}.
+Identify the 5 claims most likely to be wrong, outdated or
+over-generalised. For each: why it is risky, how to verify it, and a safer
+wording. Do not rewrite the whole summary.
+
+
+######################################################################
+# E. INSIGHT
+######################################################################
+
+===== RT-22 · So-what ladder  [Core]  (any chat AI)
+For each finding, climb the ladder:
+Observation → Insight (why it matters) → Implication for {{organisation}} →
+Possible action → What would make this wrong?
+Findings: {{3-5 verified findings with ledger IDs}}
+
+===== RT-23 · Options, trade-offs and confidence  [Core]  (Claude, ChatGPT, Gemini)
+Role: strategy analyst. Decision: {{decision}}.
+Using the attached sources (treat {{vendor}} as biased, {{newsletter}} as
+second-hand, {{AI output}} as unverified) and these verified facts: {{paste}}:
+1. 3 options with trade-offs (impact, effort, dependency, evidence strength).
+2. Recommend one; confidence (High/Medium/Low) and why.
+3. Pre-mortem: it is {{date}} and it failed. Give the 3 most likely reasons.
+4. The 3 evidence gaps that would most change the answer + cheapest test.
+Max 400 words. Cite source IDs.
+
+===== RT-24 · Fermi sizing with an assumptions table  [Advanced]  (a code-capable tool)
+Using ONLY these facts {{ledger rows}}, estimate for each option
+{{A, B, C…}} how many {{users / sessions / RM}} it could plausibly affect
+in {{period}}.
+OUTPUT: (1) Assumptions table: Assumption | Value | Basis (ledger ID or
+"judgement") | Low | High. (2) Low / central / high estimate per option,
+with arithmetic or code.
+CONSTRAINTS: Label every judgement call. Never present an estimate as a
+fact.
+
+===== RT-25 · Flip test  [Advanced]  (any chat AI)
+My recommendation: {{paste}}. Options rejected/deferred: {{list}}.
+For EACH rejected option:
+1. What would have to be true for it to be best? 2-4 checkable conditions.
+2. For each condition, what does my evidence say (ledger ID)? Holds / Does
+   not hold / Unknown.
+3. Verdict: rejected on evidence / on judgement / should NOT be rejected yet.
+Then: the single unknown most likely to flip my recommendation.
+
+===== RT-26 · Hostile review  [Advanced]  (a different AI from the author)
+You are {{the stakeholder most motivated to reject this recommendation}}:
+smart, fair, but motivated. Recommendation + evidence: {{paste}}.
+1. Attack the 3 weakest points in the reasoning (not the formatting).
+2. For each: backed by evidence in the ledger, or opinion?
+3. What evidence would change YOUR mind?
+
+===== RT-27 · Assumptions register  [Core]  (any chat AI)
+List every assumption behind this recommendation: {{paste}}.
+Table: Assumption | Evidence for it | Risk if wrong (H/M/L) | Cheapest test |
+Owner. Sort by risk.
+
+
+######################################################################
+# F. COMMUNICATE
+######################################################################
+
+===== RT-28 · One-page insight brief (ledger-linked)  [Core]  (a fresh chat containing only your ledger)
+Draft a one-page insight brief for {{audience}} using ONLY my evidence
+ledger below. Structure: 1) Decision & question 2) Recommendation (verb
+first) 3) Three insights: sentence → evidence (number + ledger ID) → so-what
+4) Confidence & what we don't know 5) Options considered 6) Next step with
+owner and date. Max 350 words. {{spelling variant}}.
+[ADVANCED: every factual sentence ends with [E#]; verbs match grade:
+A "shows", B "indicates", C "suggests", X not used; state the population for
+every sample-based figure; list any sentence you could not link.]
+Ledger: {{paste rows}}
+
+===== RT-29 · Rubric scorer  [Advanced]  (a different AI from the author)
+Score this brief 0-2 per criterion, quoting the text that justifies each:
+(1) actionable, verb-first recommendation; (2) every factual sentence has a
+ledger ID; (3) verb strength matches grade; (4) populations stated, no
+over-generalisation; (5) calibrated confidence + flip condition named;
+(6) options rejected with evidence; (7) next step has owner, date and a
+measurable outcome. Total /14, then the ONE edit that raises the score most.
+
+===== RT-30 · Three lengths consistency check  [Advanced]  (any chat AI)
+From this brief write: (a) one line (max 25 words); (b) a 30-second spoken
+version (max 75 words). Then check that (a), (b) and the full brief make the
+SAME recommendation, with the SAME confidence and the SAME main reason. List
+any drift.
+
+
+######################################################################
+# G. REUSE
+######################################################################
+
+===== RT-31 · Build your Research Assistant (Gem / GPT / Project / agent)  [Advanced]  (Gemini Gems, ChatGPT custom GPT or Project, Claude Project, Copilot agent)
+You are my research assistant at {{organisation}}. For every request:
+1) restate the decision and research question; ask up to 3 clarifying
+   questions;
+2) propose hypotheses with kill criteria and an evidence plan (A/B/C bar);
+3) for every fact: value, "as of" date, publication date, publisher, link,
+   grade;
+4) flag contradictions and classify the cause (date, definition, scope,
+   tracker, error); never fill gaps with guesses;
+5) separate facts, interpretation and recommendation;
+6) end with calibrated confidence, the flip condition, evidence gaps and
+   the cheapest next test.
+RULES: prefer official sources ({{list for your market}}); say "NOT FOUND"
+rather than invent a citation; verbs match evidence grade; {{spelling}}.
+
+===== RT-32 · Reproducibility log  [Advanced]  (any chat AI, at the end of a research session)
+From this conversation, compile a reproducibility appendix:
+Research window | Tools and modes used | Key prompts (verbatim) | Sources
+included with "as of" dates | Sources excluded and why | Figures that will
+go out of date and when to re-check them.
+Do not add anything that did not happen in this conversation.
+
+
+######################################################################
+# ADVANCED PATTERNS
+######################################################################
+
+===== Y-1 · The research chain
+1. RT-03 hypotheses + kill criteria   → RT-04 prioritise
+2. RT-08 triangulate key public facts → ledger rows (A/B only)
+3. RT-12 / RT-13 / RT-14 verify every claim you will use
+4. RT-18 structured extraction        → RT-19 weighted findings
+5. RT-24 size → RT-25 flip test → RT-26 hostile review (different model)
+6. RT-28 brief → RT-30 three lengths → RT-29 rubric (different model)
+7. RT-32 reproducibility log
+
+===== Y-2 · "Write my research prompt" (meta-prompting)
+I need a reusable research prompt for: {{task, decision, sources, output}}.
+Write it with ROLE / CONTEXT / TASK / CONSTRAINTS / OUTPUT / SELF-CHECK,
+variables marked {{like_this}}. It must ask for "as of" dates, sources with
+links, evidence grades, and allow "NOT FOUND". Then list 3 ways it could
+fail and add a line preventing each.
+
+===== Y-5 · Structured output straight into your ledger
+Return ONLY CSV rows with these columns, no commentary:
+id,claim,value,unit,definition,as_of_date,publication_date,publisher,url,
+grade,status,notes
+Use "NOT FOUND" for any value you cannot source. Never guess.
+
+===== Y-6 · Refresh check  [Advanced]
+Here are the facts in my brief with their "as of" dates: {{ledger rows}}.
+For each, search for a newer official figure. Return: Fact | Old value +
+date | New value + date + source | Changed? | Does the change affect the
+conclusion?
