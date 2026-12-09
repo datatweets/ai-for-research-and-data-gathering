@@ -52,7 +52,7 @@ Reusable, fill-in-the-blank prompt templates for every stage of a research task:
 ## A. Scope
 
 ### RT-01 · Scope coach: vague request → research question
-`Core` · **Best in:** any chat AI
+`Core` · **Best in:** Gemini
 
 ```text
 ROLE: You are a senior research analyst.
@@ -69,7 +69,7 @@ ambiguous.
 ```
 
 ### RT-02 · Evidence plan & quality bar
-`Core` · **Best in:** any chat AI
+`Core` · **Best in:** Gemini
 
 ```text
 For this research question: {{paste}}
@@ -79,7 +79,7 @@ Add a row for "disconfirming evidence": what would prove me wrong.
 ```
 
 ### RT-03 · Hypothesis tree + kill criteria
-`Advanced` · **Best in:** any chat AI · **Use when:** you have a decision to support and limited time. Hypothesis-driven research is faster and less prone to bias.
+`Advanced` · **Best in:** Gemini · **Use when:** you have a decision to support and limited time. Hypothesis-driven research is faster and less prone to bias.
 
 ```text
 CONTEXT: Decision: {{decision}}. Question: {{question}}. Known sources:
@@ -97,7 +97,7 @@ CONSTRAINTS: Do not answer the hypotheses. Rewrite any topic as a claim.
 **Tip:** edit the kill criteria yourself and save them **before** you collect evidence.
 
 ### RT-04 · Value-of-information ranking
-`Advanced` · **Best in:** any chat AI · **Use when:** there are more questions than time.
+`Advanced` · **Best in:** Gemini · **Use when:** there are more questions than time.
 
 ```text
 Hypotheses and open questions: {{paste}}.
@@ -111,7 +111,7 @@ the decision.
 ## B. Discover
 
 ### RT-05 · Primary-source hunter
-`Core` · **Best in:** Perplexity (Search), Gemini, ChatGPT search
+`Core` · **Best in:** Gemini (Temporary chat)
 
 ```text
 What is the latest official figure for {{metric}} in {{market}}?
@@ -123,7 +123,7 @@ sources. Then list other recent figures that differ and explain why
 ```
 
 ### RT-06 · Search-string builder (bilingual)
-`Core` · **Best in:** any chat AI, then run the strings in Google
+`Core` · **Best in:** Gemini, then run the strings in Google
 
 ```text
 Rewrite my question into {{6}} Google search strings: {{3}} in English and
@@ -134,7 +134,7 @@ Question: {{paste}}
 ```
 
 ### RT-07 · Deep Research brief
-`Core` · **Best in:** Gemini Deep Research, ChatGPT deep research, Perplexity Deep Research
+`Core` · **Best in:** Gemini Deep Research
 
 ```text
 Research question: {{question}}.
@@ -149,14 +149,14 @@ sources; evidence gaps.
 **Tip:** open **Edit plan** before it runs and delete off-scope steps.
 
 ### RT-08 · Triangulation probe + diff
-`Advanced` · **Best in:** paste the probe *identically* into 3 tools (e.g. Perplexity, Gemini Deep Research, Gemini Notebook web search), then run the diff in any model
+`Advanced` · **Best in:** paste the probe *identically* into 3 tools (e.g. Gemini Temporary chat, Gemini Deep Research, Gemini Notebook web search), then run the diff in a new chat
 
 ```text
 PROBE (identical in all tools):
 {{factual question}}. Give: value; definition used; "as of" date;
 publication date; organisation + document; link.
 
-DIFF (afterwards, any chat AI):
+DIFF (afterwards, Gemini):
 Three tools answered the same question: {{paste table}}.
 For each difference classify the most likely cause: "as of" date /
 definition / scope / tracker / error. Name the single check that settles
@@ -176,7 +176,7 @@ Flag any duplicates that quote the same original.
 ## C. Verify
 
 ### RT-10 · Claim check (SIFT in a prompt)
-`Core` · **Best in:** Perplexity, Gemini, ChatGPT search
+`Core` · **Best in:** Gemini
 
 ```text
 Fact-check: "{{claim}}".
@@ -200,7 +200,7 @@ This claim cites a source: "{{claim + citation}}".
 ```
 
 ### RT-12 · Atomic claim decomposer
-`Advanced` · **Best in:** any chat AI · **Use when:** a claim bundles several facts in one sentence.
+`Advanced` · **Best in:** Gemini · **Use when:** a claim bundles several facts in one sentence.
 
 ```text
 Break each claim into atomic claims: the smallest independently checkable
@@ -228,7 +228,7 @@ document or statistic.
 ```
 
 ### RT-14 · Plausibility check
-`Advanced` · **Best in:** any chat AI (code-capable is better) · **Use when:** before you spend time searching for a surprising number.
+`Advanced` · **Best in:** Gemini (it can run Python) · **Use when:** before you spend time searching for a surprising number.
 
 ```text
 Verified facts: {{paste ledger rows}}.
@@ -255,7 +255,7 @@ that would settle it.
 ## D. Synthesise
 
 ### RT-16 · Claims audit across sources
-`Core` · **Best in:** Gemini Notebook, Claude with sources
+`Core` · **Best in:** Gemini Notebook, Gemini with files attached
 
 ```text
 Act as a sceptical research analyst. Build a table of every numerical claim
@@ -266,7 +266,7 @@ cannot be verified from the sources themselves. Cite every row.
 ```
 
 ### RT-17 · Comparison matrix
-`Core` · **Best in:** Gemini Notebook, Claude
+`Core` · **Best in:** Gemini Notebook, Gemini with files attached
 
 ```text
 Compare sources {{IDs}} on: {{dimensions}}.
@@ -276,7 +276,7 @@ Finish with the 3 findings supported by at least two INDEPENDENT sources.
 ```
 
 ### RT-18 · Structured extraction schema
-`Advanced` · **Best in:** Gemini Notebook, Claude Project · **Use when:** you have 4 or more sources and want a consistent comparison instead of a summary.
+`Advanced` · **Best in:** Gemini Notebook, Gemini with files attached · **Use when:** you have 4 or more sources and want a consistent comparison instead of a summary.
 
 ```text
 For EACH source fill this schema exactly, with citations:
@@ -291,7 +291,7 @@ Do not summarise the sources.
 **Tip:** do your own quick read first. Compare what *you* caught with what the AI caught.
 
 ### RT-19 · Weighted evidence scoring
-`Advanced` · **Best in:** any chat AI or a spreadsheet
+`Advanced` · **Best in:** Gemini or Google Sheets
 
 ```text
 Candidate findings: {{list}}. Ledger: {{paste rows with grades}}.
@@ -312,8 +312,8 @@ Using only the selected sources, summarise what we know about {{topic}} in
 Do not generalise beyond the population each source covers.
 ```
 
-### RT-21 · Cross-model second opinion
-`Core` · **Best in:** a different AI from the one that produced the summary
+### RT-21 · Second opinion (fresh chat)
+`Core` · **Best in:** a new Gemini Temporary chat (fresh context, no access to the first chat)
 
 ```text
 Here is a research summary produced by another AI: {{paste}}.
@@ -325,7 +325,7 @@ wording. Do not rewrite the whole summary.
 ## E. Insight
 
 ### RT-22 · So-what ladder
-`Core` · **Best in:** any chat AI
+`Core` · **Best in:** Gemini
 
 ```text
 For each finding, climb the ladder:
@@ -335,7 +335,7 @@ Findings: {{3-5 verified findings with ledger IDs}}
 ```
 
 ### RT-23 · Options, trade-offs and confidence
-`Core` · **Best in:** Claude, ChatGPT, Gemini
+`Core` · **Best in:** Gemini with sources attached
 
 ```text
 Role: strategy analyst. Decision: {{decision}}.
@@ -363,7 +363,7 @@ fact.
 ```
 
 ### RT-25 · Flip test
-`Advanced` · **Best in:** any chat AI · **Use when:** you're about to reject an option.
+`Advanced` · **Best in:** Gemini · **Use when:** you're about to reject an option.
 
 ```text
 My recommendation: {{paste}}. Options rejected/deferred: {{list}}.
@@ -376,7 +376,7 @@ Then: the single unknown most likely to flip my recommendation.
 ```
 
 ### RT-26 · Hostile review
-`Advanced` · **Best in:** a different AI from the author
+`Advanced` · **Best in:** a new Gemini Temporary chat, not the chat that wrote it
 
 ```text
 You are {{the stakeholder most motivated to reject this recommendation}}:
@@ -387,7 +387,7 @@ smart, fair, but motivated. Recommendation + evidence: {{paste}}.
 ```
 
 ### RT-27 · Assumptions register
-`Core` · **Best in:** any chat AI
+`Core` · **Best in:** Gemini
 
 ```text
 List every assumption behind this recommendation: {{paste}}.
@@ -413,7 +413,7 @@ Ledger: {{paste rows}}
 ```
 
 ### RT-29 · Rubric scorer
-`Advanced` · **Best in:** a different AI from the author
+`Advanced` · **Best in:** a new Gemini Temporary chat, not the chat that wrote it
 
 ```text
 Score this brief 0-2 per criterion, quoting the text that justifies each:
@@ -425,7 +425,7 @@ measurable outcome. Total /14, then the ONE edit that raises the score most.
 ```
 
 ### RT-30 · Three lengths consistency check
-`Advanced` · **Best in:** any chat AI
+`Advanced` · **Best in:** Gemini
 
 ```text
 From this brief write: (a) one line (max 25 words); (b) a 30-second spoken
@@ -436,8 +436,8 @@ any drift.
 
 ## G. Reuse
 
-### RT-31 · Build your Research Assistant (Gem / GPT / Project / agent)
-`Advanced` · **Best in:** Gemini Gems, ChatGPT custom GPT or Project, Claude Project, Copilot agent
+### RT-31 · Build your Research Assistant (Gem)
+`Advanced` · **Best in:** a Gemini Gem (a “Skill” on personal accounts)
 
 ```text
 You are my research assistant at {{organisation}}. For every request:
@@ -456,7 +456,7 @@ rather than invent a citation; verbs match evidence grade; {{spelling}}.
 ```
 
 ### RT-32 · Reproducibility log
-`Advanced` · **Best in:** any chat AI, at the end of a research session
+`Advanced` · **Best in:** Gemini, at the end of a research session
 
 ```text
 From this conversation, compile a reproducibility appendix:
@@ -497,7 +497,7 @@ fail and add a line preventing each.
 Run the same factual prompt in two or three tools (RT-08). **What all tools agree on is a candidate fact**, which you still trace to the primary source. **Where they disagree, you have a research lead.**
 
 ### Y-4 · Finder / checker split
-Tool A finds (Perplexity, Deep Research). Tool B checks (a fresh chat in a different model, using RT-21 or RT-13). Never let the tool that found a claim be the only one that verifies it.
+Tool A finds (Gemini Temporary chat, Deep Research). Tool B checks (a fresh Gemini chat, or Gemini Notebook with the sources, using RT-21 or RT-13). Never let the tool that found a claim be the only one that verifies it.
 
 ### Y-5 · Structured output straight into your ledger
 

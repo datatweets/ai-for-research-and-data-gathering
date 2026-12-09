@@ -1,7 +1,7 @@
 AI for Research & Data Gathering — copy-paste prompts (Setel, Dec 2026)
 Replace [brackets]. Public/synthetic/approved data only.
 
-===== R-01  Scope coach: from vague request to research question  (Any chat AI)
+===== R-01  Scope coach: from vague request to research question  (Gemini)
 My manager asked: "[paste the original request]".
 The decision it should support is: [decision, owner, deadline].
 1. Rewrite this as ONE focused research question (who, what, where, when).
@@ -12,14 +12,14 @@ The decision it should support is: [decision, owner, deadline].
 4. List what is OUT of scope.
 Ask me up to 3 clarifying questions first if anything is ambiguous.
 
-===== R-02  Evidence plan & quality bar  (Any chat AI)
+===== R-02  Evidence plan & quality bar  (Gemini)
 For this research question: [paste]
 Create an evidence plan table: Sub-question | Evidence needed | Minimum quality
 (A = official/primary, B = credible secondary, C = signal only) | Where to look |
 Search terms | How I will verify it | Time box (minutes).
 Add a row for "disconfirming evidence" — what would prove me wrong.
 
-===== R-03  Primary-source hunter  (Perplexity (Search) / Gemini / ChatGPT search)
+===== R-03  Primary-source hunter  (Gemini (Temporary chat))
 What is the latest official figure for [metric] in [market]?
 Give: the number, the "as of" date of the data, the publication date,
 who reported it (organisation + document), and a direct link.
@@ -27,7 +27,7 @@ Prefer government, regulator and primary sources; label media/vendor sources.
 Then list other recent figures that differ and explain why they differ
 (different date, definition, tracker, or scope). Show a table.
 
-===== R-04  Search operators cheat-prompt  (Google / Perplexity)
+===== R-04  Search operators cheat-prompt  (Google Search / Gemini)
 site:gov.my "charging" filetype:pdf 2026
 site:parlimen.gov.my "pengecas" OR "charging"
 "EV charging" Malaysia survey -sponsored after:2025-06-01
@@ -35,7 +35,7 @@ site:parlimen.gov.my "pengecas" OR "charging"
 Ask the AI: "Rewrite my question into 5 Google search strings using site:,
 filetype:, quotes and date operators, prioritising .gov.my and regulators." 
 
-===== R-05  Deep Research brief (with editable plan)  (Gemini Deep Research / ChatGPT deep research / Perplexity Deep Research)
+===== R-05  Deep Research brief (with editable plan)  (Gemini Deep Research)
 Research question: [question].
 Scope: [market first; comparators]; period [2025-2026].
 Prefer government data, regulators, peer-reviewed studies and established
@@ -51,21 +51,21 @@ EV driver charging frustrations
 → choose Fast Research (quick) or Deep Research (report + sources)
 → REVIEW each suggested source before clicking Import; delete weak ones.
 
-===== R-07  Claims audit across sources  (Gemini Notebook / Claude (sources attached))
+===== R-07  Claims audit across sources  (Gemini Notebook / Gemini (sources attached))
 Act as a sceptical research analyst. Build a table of every numerical claim
 in these sources: Claim | Source | Period/date | Type of evidence (internal data,
 survey, vendor, newsletter, AI output) | Conflicts with.
 Then list (1) contradictions between sources and the likely reason, and
 (2) claims that cannot be verified from the sources themselves. Cite every row.
 
-===== R-08  Citation tracer  (Any AI with web access + your own search)
+===== R-08  Citation tracer  (Gemini + your own search)
 This claim cites a source: "[paste claim + citation]".
 1. Does this source exist? Give the exact title, publisher, date and URL.
 2. Quote the passage that supports the claim, with page/section.
 3. If you cannot find it, say "NOT FOUND" — do not guess or substitute.
 4. Suggest the most authoritative alternative source for the same fact.
 
-===== R-09  Claim check (SIFT in a prompt)  (Perplexity / Gemini / ChatGPT search)
+===== R-09  Claim check (SIFT in a prompt)  (Gemini)
 Fact-check: "[claim]".
 Stop: what exactly is being claimed (number, period, definition)?
 Investigate the source: who published it and what is their interest?
@@ -73,13 +73,13 @@ Find better coverage: what do 2-3 independent, authoritative sources say?
 Trace: find the original data and its "as of" date.
 Verdict: Verified / Partly true / Misleading / False / Unverifiable — with links.
 
-===== R-10  Cross-model second opinion  (A different AI from the first one)
+===== R-10  Second opinion (fresh chat)  (A new Gemini Temporary chat (fresh context))
 Here is a research summary produced by another AI: [paste].
 Identify the 5 claims most likely to be wrong, outdated or over-generalised.
 For each: why it is risky, how to verify it, and a safer wording.
 Do not rewrite the whole summary.
 
-===== R-11  Comparison matrix (multi-document)  (Gemini Notebook / Claude)
+===== R-11  Comparison matrix (multi-document)  (Gemini Notebook / Gemini (files attached))
 Compare sources [S1-S6] on these dimensions: [customer pain points,
 usage trend, competitor features, partner claims, evidence quality].
 Return a matrix: Dimension | what each source says (cited) | agreement level
@@ -87,7 +87,7 @@ Return a matrix: Dimension | what each source says (cited) | agreement level
 Finish with the 3 findings that are supported by at least two independent
 sources.
 
-===== R-12  Contradiction resolver  (Any AI with sources)
+===== R-12  Contradiction resolver  (Gemini Notebook / Gemini (sources attached))
 Sources disagree on [metric]: [value A, source A] vs [value B, source B].
 List every possible reason (definition, scope, period, data date vs publish
 date, sample, rounding, error). Tell me which reason is most likely given the
@@ -99,13 +99,13 @@ in 5 bullets. After each bullet put the source IDs and a confidence label
 (High/Medium/Low). Then list 3 things the sources do NOT tell us.
 Do not generalise beyond the population each source covers.
 
-===== R-14  So-what ladder  (Any chat AI)
+===== R-14  So-what ladder  (Gemini)
 For each finding below, climb the ladder:
 Observation (what the data shows) → Insight (why it matters) →
 Implication for Setel → Possible action → What would make this wrong?
 Findings: [paste 3-5 verified findings with source IDs]
 
-===== R-15  Options, trade-offs and confidence  (Claude / ChatGPT / Gemini)
+===== R-15  Options, trade-offs and confidence  (Gemini (sources attached))
 Role: strategy analyst at Setel. Decision: [decision].
 Using the attached sources (treat [vendor] as biased, [newsletter] as
 second-hand, [AI output] as unverified) and these verified facts: [paste]:
@@ -116,12 +116,12 @@ second-hand, [AI output] as unverified) and these verified facts: [paste]:
 4. The 3 evidence gaps that would most change the answer + cheapest test.
 Max 400 words. Cite source IDs.
 
-===== R-16  Assumptions register  (Any chat AI)
+===== R-16  Assumptions register  (Gemini)
 List every assumption behind this recommendation: [paste].
 For each: assumption | evidence for it | risk if wrong (H/M/L) |
 how to test it cheaply | owner. Sort by risk.
 
-===== R-17  One-page insight brief drafter  (Any chat AI)
+===== R-17  One-page insight brief drafter  (Gemini)
 Draft a one-page insight brief for [audience] using ONLY my evidence ledger
 (pasted below). Structure: 1) Decision & question (2 lines) 2) Recommendation
 (start with a verb) 3) Three insights, each: sentence → evidence (number +
@@ -129,14 +129,14 @@ ledger ID) → so-what 4) Confidence & what we don't know 5) Options considered
 6) Next step/test with owner and date. Max 350 words. British English.
 Ledger: [paste rows]
 
-===== R-18  Brief reviewer (red team)  (A different AI, private mode)
+===== R-18  Brief reviewer (red team)  (A new Gemini Temporary chat (fresh context))
 Review this research brief as a demanding Head of Strategy.
 Check: does every claim map to a ledger ID? Any claim stronger than its
 evidence? Any population over-generalised? Is the confidence level honest?
 Is the recommendation actionable? Return: issue | where | fix. Then score
 the brief 1-5 on clarity, evidence and decision-usefulness.
 
-===== R-19  Build your Research Assistant (Gem / GPT / Project)  (Gemini Gems • ChatGPT GPT/Project • Claude Project • Copilot agent)
+===== R-19  Build your Research Assistant (Gem)  (Gemini Gem)
 You are my research assistant at Setel. For every request:
 1) restate the decision and research question; ask up to 3 clarifying questions;
 2) propose an evidence plan with quality bar (A/B/C);
@@ -153,3 +153,17 @@ Then in Gemini Notebook ask:
 "Which claims in this report rest on a single source? List them with the
 source and suggest how to corroborate each." 
 
+
+===== R-21  =AI() ledger fields  (Google Sheets: R3 saved as Google Sheets; type in a cell, then Generate and insert)
+=AI("Extract: number | as-of date | publisher. Write NOT FOUND if missing.", B5)
+=AI("Government, vendor, media or other? One word.", E5)
+Then open the source, check every field, and choose the grade A/B/C/X yourself.
+
+===== R-22  Draft the brief in Google Docs  (Gemini side panel in Google Docs: ✦ Gemini, top right)
+Using @R3_Evidence_Ledger, draft a one-page insight brief for [audience] with this
+structure: 1) Decision & question 2) Recommendation (verb first) 3) Three insights:
+sentence → evidence (number + ledger ID) → so-what 4) Confidence & what we don't
+know 5) Options considered 6) Next step with owner & date. Use ONLY rows graded
+A–C. Max 350 words. British English.
+Follow-ups: "What is the recommendation? What would a sceptical CFO say is missing?"
+            "List every number in this brief with its ledger ID. Mark any without one."

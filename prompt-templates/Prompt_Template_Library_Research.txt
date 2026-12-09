@@ -6,7 +6,7 @@ Replace every {{variable}}. Use public, synthetic or approved data only.
 # A. SCOPE
 ######################################################################
 
-===== RT-01 · Scope coach: vague request → research question  [Core]  (any chat AI)
+===== RT-01 · Scope coach: vague request → research question  [Core]  (Gemini)
 ROLE: You are a senior research analyst.
 CONTEXT: My manager asked: "{{original request}}". The decision it supports:
 {{decision, owner, deadline}}.
@@ -19,13 +19,13 @@ TASK:
 CONSTRAINTS: Ask me up to 3 clarifying questions first if anything is
 ambiguous.
 
-===== RT-02 · Evidence plan & quality bar  [Core]  (any chat AI)
+===== RT-02 · Evidence plan & quality bar  [Core]  (Gemini)
 For this research question: {{paste}}
 OUTPUT: Table: Sub-question | Evidence needed | Minimum grade (A/B/C) |
 Where to look | Search terms | How I will verify | Time box (min).
 Add a row for "disconfirming evidence": what would prove me wrong.
 
-===== RT-03 · Hypothesis tree + kill criteria  [Advanced]  (any chat AI)
+===== RT-03 · Hypothesis tree + kill criteria  [Advanced]  (Gemini)
 CONTEXT: Decision: {{decision}}. Question: {{question}}. Known sources:
 {{list}}.
 TASK:
@@ -38,7 +38,7 @@ TASK:
 4. Draft a kill criterion for each: "Drop if …".
 CONSTRAINTS: Do not answer the hypotheses. Rewrite any topic as a claim.
 
-===== RT-04 · Value-of-information ranking  [Advanced]  (any chat AI)
+===== RT-04 · Value-of-information ranking  [Advanced]  (Gemini)
 Hypotheses and open questions: {{paste}}.
 For each question estimate: decision impact if the answer surprises me
 (H/M/L); current uncertainty (H/M/L); cost to answer (minutes + source).
@@ -51,7 +51,7 @@ the decision.
 # B. DISCOVER
 ######################################################################
 
-===== RT-05 · Primary-source hunter  [Core]  (Perplexity (Search), Gemini, ChatGPT search)
+===== RT-05 · Primary-source hunter  [Core]  (Gemini (Temporary chat))
 What is the latest official figure for {{metric}} in {{market}}?
 Give: the number; the "as of" date of the data; the publication date; who
 reported it (organisation + document); a direct link.
@@ -59,14 +59,14 @@ Prefer government, regulator and primary sources; label media and vendor
 sources. Then list other recent figures that differ and explain why
 (date, definition, tracker, scope). Return a table.
 
-===== RT-06 · Search-string builder (bilingual)  [Core]  (any chat AI, then run the strings in Google)
+===== RT-06 · Search-string builder (bilingual)  [Core]  (Gemini, then run the strings in Google)
 Rewrite my question into {{6}} Google search strings: {{3}} in English and
 {{3}} in {{local language}}. Use site:, filetype:, exact-phrase quotes,
 minus-terms and date terms. Prioritise {{official domains, e.g. .gov.xx,
 parliament, statistics office, regulator}}.
 Question: {{paste}}
 
-===== RT-07 · Deep Research brief  [Core]  (Gemini Deep Research, ChatGPT deep research, Perplexity Deep Research)
+===== RT-07 · Deep Research brief  [Core]  (Gemini Deep Research)
 Research question: {{question}}.
 Scope: {{market first; comparators}}; period {{from-to}}.
 Inclusion: prefer government data, regulators, peer-reviewed studies and
@@ -76,12 +76,12 @@ Output: executive summary (5 bullets); evidence table (claim, source, "as
 of" date, publication date, evidence grade A/B/C); contradictions between
 sources; evidence gaps.
 
-===== RT-08 · Triangulation probe + diff  [Advanced]  (paste the probe identically into 3 tools (e.g. Perplexity, Gemini Deep Research, Gemini Notebook web search), then run the diff in any model)
+===== RT-08 · Triangulation probe + diff  [Advanced]  (paste the probe identically into 3 tools (e.g. Gemini Temporary chat, Gemini Deep Research, Gemini Notebook web search), then run the diff in a new chat)
 PROBE (identical in all tools):
 {{factual question}}. Give: value; definition used; "as of" date;
 publication date; organisation + document; link.
 
-DIFF (afterwards, any chat AI):
+DIFF (afterwards, Gemini):
 Three tools answered the same question: {{paste table}}.
 For each difference classify the most likely cause: "as of" date /
 definition / scope / tracker / error. Name the single check that settles
@@ -98,7 +98,7 @@ Flag any duplicates that quote the same original.
 # C. VERIFY
 ######################################################################
 
-===== RT-10 · Claim check (SIFT in a prompt)  [Core]  (Perplexity, Gemini, ChatGPT search)
+===== RT-10 · Claim check (SIFT in a prompt)  [Core]  (Gemini)
 Fact-check: "{{claim}}".
 Stop: what exactly is claimed (number, period, definition)?
 Investigate the source: who published it, and what is their interest?
@@ -114,7 +114,7 @@ This claim cites a source: "{{claim + citation}}".
 3. If you cannot find it, say "NOT FOUND". Do not guess or substitute.
 4. Suggest the most authoritative alternative source for the same fact.
 
-===== RT-12 · Atomic claim decomposer  [Advanced]  (any chat AI)
+===== RT-12 · Atomic claim decomposer  [Advanced]  (Gemini)
 Break each claim into atomic claims: the smallest independently checkable
 statements (measure, definition, population/scope, period, direction,
 magnitude, attribution).
@@ -133,7 +133,7 @@ Test in order; STOP at the first failure:
 If any step fails, say "NOT FOUND at step n". Do not substitute a similar
 document or statistic.
 
-===== RT-14 · Plausibility check  [Advanced]  (any chat AI (code-capable is better))
+===== RT-14 · Plausibility check  [Advanced]  (Gemini (it can run Python))
 Verified facts: {{paste ledger rows}}.
 For each claim {{…}}:
 1. What growth rate or volume would make it true? Show the arithmetic.
@@ -155,20 +155,20 @@ that would settle it.
 # D. SYNTHESISE
 ######################################################################
 
-===== RT-16 · Claims audit across sources  [Core]  (Gemini Notebook, Claude with sources)
+===== RT-16 · Claims audit across sources  [Core]  (Gemini Notebook, Gemini with files attached)
 Act as a sceptical research analyst. Build a table of every numerical claim
 in these sources: Claim | Source | Period/date | Type of evidence (internal
 data, survey, vendor, newsletter, AI output) | Conflicts with.
 Then list (1) contradictions and the likely reason, and (2) claims that
 cannot be verified from the sources themselves. Cite every row.
 
-===== RT-17 · Comparison matrix  [Core]  (Gemini Notebook, Claude)
+===== RT-17 · Comparison matrix  [Core]  (Gemini Notebook, Gemini with files attached)
 Compare sources {{IDs}} on: {{dimensions}}.
 Matrix: Dimension | what each source says (cited) | agreement (agree /
 partly / conflict) | strongest source | gap.
 Finish with the 3 findings supported by at least two INDEPENDENT sources.
 
-===== RT-18 · Structured extraction schema  [Advanced]  (Gemini Notebook, Claude Project)
+===== RT-18 · Structured extraction schema  [Advanced]  (Gemini Notebook, Gemini with files attached)
 For EACH source fill this schema exactly, with citations:
 source_id | type | author & interest | date of data | date of publication |
 population/scope | method + sample size | key quantitative claims (value +
@@ -178,7 +178,7 @@ grade (A/B/C/X) + reason
 Then list the weaknesses a busy reader would most likely MISS.
 Do not summarise the sources.
 
-===== RT-19 · Weighted evidence scoring  [Advanced]  (any chat AI or a spreadsheet)
+===== RT-19 · Weighted evidence scoring  [Advanced]  (Gemini or Google Sheets)
 Candidate findings: {{list}}. Ledger: {{paste rows with grades}}.
 For each finding: supporting sources (count sources that quote the same
 origin ONCE); score A=3, B=2, C=1, X=0; total; has >= 1 A/B source?
@@ -192,7 +192,7 @@ Using only the selected sources, summarise what we know about {{topic}} in
 (High/Medium/Low). Then list 3 things the sources do NOT tell us.
 Do not generalise beyond the population each source covers.
 
-===== RT-21 · Cross-model second opinion  [Core]  (a different AI from the one that produced the summary)
+===== RT-21 · Second opinion (fresh chat)  [Core]  (a new Gemini Temporary chat (fresh context, no access to the first chat))
 Here is a research summary produced by another AI: {{paste}}.
 Identify the 5 claims most likely to be wrong, outdated or
 over-generalised. For each: why it is risky, how to verify it, and a safer
@@ -203,13 +203,13 @@ wording. Do not rewrite the whole summary.
 # E. INSIGHT
 ######################################################################
 
-===== RT-22 · So-what ladder  [Core]  (any chat AI)
+===== RT-22 · So-what ladder  [Core]  (Gemini)
 For each finding, climb the ladder:
 Observation → Insight (why it matters) → Implication for {{organisation}} →
 Possible action → What would make this wrong?
 Findings: {{3-5 verified findings with ledger IDs}}
 
-===== RT-23 · Options, trade-offs and confidence  [Core]  (Claude, ChatGPT, Gemini)
+===== RT-23 · Options, trade-offs and confidence  [Core]  (Gemini with sources attached)
 Role: strategy analyst. Decision: {{decision}}.
 Using the attached sources (treat {{vendor}} as biased, {{newsletter}} as
 second-hand, {{AI output}} as unverified) and these verified facts: {{paste}}:
@@ -229,7 +229,7 @@ with arithmetic or code.
 CONSTRAINTS: Label every judgement call. Never present an estimate as a
 fact.
 
-===== RT-25 · Flip test  [Advanced]  (any chat AI)
+===== RT-25 · Flip test  [Advanced]  (Gemini)
 My recommendation: {{paste}}. Options rejected/deferred: {{list}}.
 For EACH rejected option:
 1. What would have to be true for it to be best? 2-4 checkable conditions.
@@ -238,14 +238,14 @@ For EACH rejected option:
 3. Verdict: rejected on evidence / on judgement / should NOT be rejected yet.
 Then: the single unknown most likely to flip my recommendation.
 
-===== RT-26 · Hostile review  [Advanced]  (a different AI from the author)
+===== RT-26 · Hostile review  [Advanced]  (a new Gemini Temporary chat, not the chat that wrote it)
 You are {{the stakeholder most motivated to reject this recommendation}}:
 smart, fair, but motivated. Recommendation + evidence: {{paste}}.
 1. Attack the 3 weakest points in the reasoning (not the formatting).
 2. For each: backed by evidence in the ledger, or opinion?
 3. What evidence would change YOUR mind?
 
-===== RT-27 · Assumptions register  [Core]  (any chat AI)
+===== RT-27 · Assumptions register  [Core]  (Gemini)
 List every assumption behind this recommendation: {{paste}}.
 Table: Assumption | Evidence for it | Risk if wrong (H/M/L) | Cheapest test |
 Owner. Sort by risk.
@@ -266,7 +266,7 @@ A "shows", B "indicates", C "suggests", X not used; state the population for
 every sample-based figure; list any sentence you could not link.]
 Ledger: {{paste rows}}
 
-===== RT-29 · Rubric scorer  [Advanced]  (a different AI from the author)
+===== RT-29 · Rubric scorer  [Advanced]  (a new Gemini Temporary chat, not the chat that wrote it)
 Score this brief 0-2 per criterion, quoting the text that justifies each:
 (1) actionable, verb-first recommendation; (2) every factual sentence has a
 ledger ID; (3) verb strength matches grade; (4) populations stated, no
@@ -274,7 +274,7 @@ over-generalisation; (5) calibrated confidence + flip condition named;
 (6) options rejected with evidence; (7) next step has owner, date and a
 measurable outcome. Total /14, then the ONE edit that raises the score most.
 
-===== RT-30 · Three lengths consistency check  [Advanced]  (any chat AI)
+===== RT-30 · Three lengths consistency check  [Advanced]  (Gemini)
 From this brief write: (a) one line (max 25 words); (b) a 30-second spoken
 version (max 75 words). Then check that (a), (b) and the full brief make the
 SAME recommendation, with the SAME confidence and the SAME main reason. List
@@ -285,7 +285,7 @@ any drift.
 # G. REUSE
 ######################################################################
 
-===== RT-31 · Build your Research Assistant (Gem / GPT / Project / agent)  [Advanced]  (Gemini Gems, ChatGPT custom GPT or Project, Claude Project, Copilot agent)
+===== RT-31 · Build your Research Assistant (Gem)  [Advanced]  (a Gemini Gem (a “Skill” on personal accounts))
 You are my research assistant at {{organisation}}. For every request:
 1) restate the decision and research question; ask up to 3 clarifying
    questions;
@@ -300,7 +300,7 @@ You are my research assistant at {{organisation}}. For every request:
 RULES: prefer official sources ({{list for your market}}); say "NOT FOUND"
 rather than invent a citation; verbs match evidence grade; {{spelling}}.
 
-===== RT-32 · Reproducibility log  [Advanced]  (any chat AI, at the end of a research session)
+===== RT-32 · Reproducibility log  [Advanced]  (Gemini, at the end of a research session)
 From this conversation, compile a reproducibility appendix:
 Research window | Tools and modes used | Key prompts (verbatim) | Sources
 included with "as of" dates | Sources excluded and why | Figures that will
