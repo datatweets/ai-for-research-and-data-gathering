@@ -10,11 +10,11 @@ Core participants compare options, recommend one and state confidence as High/Me
 1. **Fermi sizing.** A rough order-of-magnitude estimate with **every assumption written down**. The goal isn't precision. The goal is to see whether an option matters at all, and which assumption the answer depends on.
 2. **The flip test.** For each option you are *not* recommending, ask: **"What would have to be true for this to be the best option?"** Then check whether those conditions hold. This is the most honest way to reject an option, and the fastest way to discover you were wrong.
 3. **Calibrated confidence.** "Medium" means different things to different people. Say instead: *"I'd put roughly 70% on this being the right priority. The main thing that would lower that is…"*
-4. **Hostile review.** Give your recommendation to a second model playing the person **most motivated to reject it**.
+4. **Hostile review.** Give your recommendation to a new Gemini Temporary chat (no memory of your work) playing the person **most motivated to reject it**.
 
 ## The challenge (12 min)
 
-**Step 1: Fermi sizing (4 min).** Code-capable tool preferred (ChatGPT data analysis, Gemini, Claude with analysis):
+**Step 1: Fermi sizing (4 min).** Code-capable tool preferred (Gemini can run Python; or Google Sheets):
 
 ```text
 RA-11  FERMI SIZING WITH AN ASSUMPTIONS TABLE        (Any AI; code-capable preferred)
@@ -35,7 +35,7 @@ Sanity anchors: about **24,900 failed starts** in Jan–Oct 2026 (6.8% × 366,00
 **Step 2: Flip test (4 min).**
 
 ```text
-RA-12  FLIP TEST                                                (Any chat AI)
+RA-12  FLIP TEST                                                     (Gemini)
 My recommendation: [paste]. Options I am rejecting or deferring: [list].
 For EACH rejected option:
 1. What would have to be true for it to be the best option? List 2-4
@@ -50,10 +50,10 @@ recommendation?
 
 Example: for VoltWay exclusivity to be best, drivers would need to be loyal to one network (S2: **74% use 2+ apps**, so this does **not hold**), and VoltWay's market claims would need to be credible (C3/C4 from Module 3 **failed**).
 
-**Step 3: Hostile review + calibration (4 min).** In a **different** model:
+**Step 3: Hostile review + calibration (4 min).** In a **new** Gemini Temporary chat:
 
 ```text
-RA-13  HOSTILE REVIEW                                           (A different AI)
+RA-13  HOSTILE REVIEW                         (new Gemini Temporary chat)
 You are the executive who championed the VoltWay partnership and wants it
 approved. You are smart and fair, but motivated. Here is an analyst's
 recommendation and evidence: [paste recommendation + ledger + flip test].

@@ -1,7 +1,7 @@
 
 # Module 3 (Advanced): atomic claims and citation forensics
 
-**Runs alongside:** Core Exercise 3 (9 min, pairs) · **Uses:** S3, S4, S5, R3 ledger · **Output:** atomic-claim table + citation forensics verdict + ledger rows
+**Runs alongside:** Core Exercise 3 (12 min, pairs) · **Uses:** S3, S4, S5, R3 ledger · **Output:** atomic-claim table + citation forensics verdict + ledger rows
 
 ## The technique
 
@@ -11,12 +11,12 @@ Core participants give each claim one verdict. But most real claims are **bundle
 2. **Citation forensics.** When a source cites a report ("MIDA EV Outlook 2026, p.14"), test in order: does the **publisher** exist and publish this kind of report? Does the **document** exist? Does the **page / passage** exist? Does it say **this exact thing**? Each "no" is a stronger signal of fabrication.
 3. **Plausibility check.** Before searching, ask whether the number is even **possible**, given figures you have already verified. This takes 30 seconds and often settles the claim.
 
-## The challenge (9 min, pairs: one decomposes, one verifies)
+## The challenge (12 min, pairs: one decomposes, one verifies)
 
-**Step 1: Decompose (3 min).**
+**Step 1: Decompose (4 min).**
 
 ```text
-RA-06  ATOMIC CLAIM DECOMPOSER                                  (Any chat AI)
+RA-06  ATOMIC CLAIM DECOMPOSER                                       (Gemini)
 Break each claim below into atomic claims: the smallest statements that can
 each be checked independently (measure, definition, population/scope,
 period, direction, magnitude, source attribution).
@@ -32,7 +32,7 @@ C5 (S4) "EV charging sessions in the app have doubled this year"
 Do NOT verify yet.
 ```
 
-**Step 2: Verify each atom (4 min).** Use your ledger facts from Module 2 and the source pack. Example for C1:
+**Step 2: Verify each atom (5 min).** Use your ledger facts from Module 2 and the source pack. Example for C1:
 
 | Atom | Verdict | Evidence |
 |---|---|---|
@@ -46,7 +46,7 @@ Do NOT verify yet.
 Then a **plausibility check** for C3 and C4:
 
 ```text
-RA-07  PLAUSIBILITY CHECK                                       (Any chat AI)
+RA-07  PLAUSIBILITY CHECK                                            (Gemini)
 Verified facts: [paste your ledger rows: charge points 7,341 at 30 Sep 2026;
 5,624 at end-2025; BEV sales 30,848 in 2025; EV registrations 44,813 in 2025
 and 58,129 Jan-Oct 2026].
@@ -57,11 +57,10 @@ For each claim: [C3, C4]
 3. Who benefits if the claim is believed?
 ```
 
-**Step 3: Citation forensics on S5 (2 min).**
+**Step 3: Citation forensics on S5 (3 min).**
 
 ```text
-RA-08  CITATION FORENSICS                     (Perplexity / Gemini / any AI with
-                                                web access + your own Google search)
+RA-08  CITATION FORENSICS                     (Gemini + your own Google search)
 Claim: "According to the MIDA EV Outlook 2026 report (p.14), 42% of EV
 drivers abandon a charging app after a single failed session."
 Test in order and STOP at the first failure:
@@ -84,7 +83,7 @@ Then search Google yourself for the exact phrase in quotes (`"42%" "abandon" "ch
 
 ## Stretch
 
-- **Reverse the burden.** Ask a second model to *defend* the S5 citation ("find any evidence this report exists"). If it produces a URL, open it. Fabricated citations often come with fabricated URLs.
+- **Reverse the burden.** Ask a new Gemini Temporary chat to *defend* the S5 citation ("find any evidence this report exists"). If it produces a URL, open it. Fabricated citations often come with fabricated URLs.
 - **C5 in detail.** S4 says sessions "doubled this year" using January 22k → September 50k. Decompose it: what period is being compared, is it month-on-month or year-on-year, and what does S1 give as the like-for-like figure? (Jan–Oct 2026 vs Jan–Oct 2025: **3.1×**.)
 
 ## Traps seen in testing

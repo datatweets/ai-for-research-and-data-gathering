@@ -16,7 +16,7 @@ The Core track turns a vague request into one research question with sub-questio
 **Step 1: Hypothesis tree (4 min).**
 
 ```text
-RA-01  HYPOTHESIS TREE                                          (Any chat AI)
+RA-01  HYPOTHESIS TREE                                               (Gemini)
 Decision: [which 2-3 EV-charging app improvements Setel should fund in 2027].
 Owner: [Head of EV Charging]. Deadline: [2027 planning round].
 Context: [paste the R1 brief — the request, the source list, the public
@@ -43,7 +43,7 @@ Do not answer the hypotheses yet.
 **Step 3: Rank by value of information (3 min).**
 
 ```text
-RA-02  VALUE-OF-INFORMATION RANKING                             (Any chat AI)
+RA-02  VALUE-OF-INFORMATION RANKING                                  (Gemini)
 Here are my hypotheses and kill criteria: [paste].
 For each open question, estimate:
 - Decision impact: if the answer surprised me, would the recommendation

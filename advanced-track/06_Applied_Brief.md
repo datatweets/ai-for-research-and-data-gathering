@@ -1,7 +1,7 @@
 
 # Module 6 (Advanced): auditable, reproducible, self-scored brief
 
-**Runs alongside:** Core Exercise 6 (13 min) · **Uses:** R4 template, R3 ledger, your Module 5 output · **Output:** one-page brief + reproducibility appendix + rubric score
+**Runs alongside:** Core Exercise 6 (15 min, in Google Docs) · **Uses:** R4 template, R3 ledger, your Module 5 output · **Output:** one-page brief + reproducibility appendix + rubric score
 
 ## The technique
 
@@ -12,12 +12,12 @@ A Core brief is clear and evidence-based. An Advanced brief is also **auditable*
 3. **Reproducibility appendix.** Tools used, dates, key prompts, sources excluded and why. Six months from now, someone else (or you) can repeat the work, or update it when new figures come out.
 4. **Rubric self-score**, before anyone else scores it.
 
-## The challenge (13 min)
+## The challenge (15 min)
 
-**Step 1: Draft with grade-matched language (5 min).**
+**Step 1: Draft with grade-matched language (7 min).** Work in a Google Doc copy of R4 like the Core group. Paste RA-14 into the **✦ Gemini side panel** and replace the ledger rows with **@R3_Evidence_Ledger** (if @ cannot read the sheet, paste the rows). Then ask the panel: *“List every sentence and the verb it uses for each ledger ID. Flag any verb that is stronger than the grade allows.”*
 
 ```text
-RA-14  LEDGER-LINKED BRIEF                                      (Any chat AI)
+RA-14  LEDGER-LINKED BRIEF                                           (Gemini)
 Draft a one-page insight brief for [Head of EV Charging] using ONLY these
 ledger rows: [paste R3 rows with ID, claim, source, date, grade, status].
 Structure: 1) Decision & question 2) Recommendation (verb first)
@@ -36,7 +36,7 @@ Then list any sentence you could not link to a ledger row.
 **Step 2: Three lengths (2 min).**
 
 ```text
-RA-15  THREE LENGTHS CONSISTENCY CHECK                          (Any chat AI)
+RA-15  THREE LENGTHS CONSISTENCY CHECK                               (Gemini)
 From this brief, write: (a) a one-line message (max 25 words); (b) a
 30-second spoken version (max 75 words). Then check: do (a), (b) and the
 full brief make the SAME recommendation with the SAME confidence and the SAME
@@ -47,17 +47,17 @@ main reason? List any drift.
 
 | Item | Entry |
 |---|---|
-| Research window | e.g. 14 Dec 2026, 14:00–17:30 |
-| Tools used (and mode) | e.g. Perplexity Search; Gemini Deep Research (plan edited); Gemini Notebook |
+| Research window | e.g. 14 Dec 2026, 14:10–17:20 |
+| Tools used (and mode) | e.g. Gemini Temporary chat; Gemini Deep Research (plan edited); Gemini Notebook; =AI() in Google Sheets; Gemini side panel in Google Docs |
 | Key prompts | RA-03, RA-09, RA-12 (paste or reference) |
 | Public figures and their "as of" dates | E1 …, E2 … |
 | Sources excluded and why | e.g. S5 "42%" (grade X, citation not found) |
 | What to re-check before reuse | e.g. charge-point count (updated quarterly in Parliament answers) |
 
-**Step 4: Self-score (3 min).** Score yourself honestly, then ask a **different** model to score the brief with the same rubric (R-18 or RA-16).
+**Step 4: Self-score (3 min).** Score yourself honestly, then ask a **new** Gemini Temporary chat to score the brief with the same rubric (R-18 or RA-16).
 
 ```text
-RA-16  RUBRIC SCORER                                            (A different AI)
+RA-16  RUBRIC SCORER                          (new Gemini Temporary chat)
 Score this brief 0-2 on each criterion, quoting the text that justifies each
 score: (1) recommendation is actionable and verb-first; (2) every factual
 sentence has a ledger ID; (3) verb strength matches evidence grade;

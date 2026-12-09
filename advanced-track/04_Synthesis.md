@@ -24,10 +24,10 @@ Core participants find 3 findings supported by at least two sources. Advanced pa
 | S5 | | | |
 | S6 | | | |
 
-**Step 2: AI as second pair of eyes (3 min).** Load S1–S6 into Gemini Notebook (or a Claude Project). Then:
+**Step 2: AI as second pair of eyes (3 min).** Load S1–S6 into Gemini Notebook (or attach them in Gemini). Then:
 
 ```text
-RA-09  STRUCTURED EXTRACTION + TRAP HUNT                (Gemini Notebook / Claude)
+RA-09  STRUCTURED EXTRACTION + TRAP HUNT                (Gemini Notebook / Gemini)
 For EACH source, fill this schema exactly, with citations:
 source_id | document type | author & interest | date of data | date of
 publication | population or scope covered | method (and sample size) |
@@ -43,7 +43,7 @@ Compare with your Step 1 table. **Who found more: you or the AI?** Note anything
 **Step 3: Contradiction matrix (4 min).**
 
 ```text
-RA-10  CONTRADICTION MATRIX                             (Gemini Notebook / Claude)
+RA-10  CONTRADICTION MATRIX                             (Gemini Notebook / Gemini)
 Using the schema above, build a matrix:
 Topic | S1 | S2 | S3 | S4 | S5 | S6 | Public ledger fact | Agreement
 (agree / partly / conflict) | Most likely reason for any conflict
