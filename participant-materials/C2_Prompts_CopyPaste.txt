@@ -273,7 +273,7 @@ Implausible forecast / False / Unverifiable.
     Type: Yes. Search the web, prefer official Malaysian sources, and give the verdict with links.
 
 ===== Exercise 4 · Gemini Notebook masterclass: compare six documents  (slide 33)
-Open: Drive folder › 02_Practice_Pack › Source_Pack (S1–S6)  ·  notebook.google.com
+Open: Your downloaded folder › 02_Practice_Pack › Source_Pack (S1–S6)  ·  notebook.google.com
 
 --- PROMPT 4A · comparison matrix (based on R-11)
 Compare sources [S1-S6] on: [customer pain points,
@@ -292,7 +292,7 @@ confidence. Then list 3 things the sources do NOT
 tell us.
 
 ===== Exercise 5 · From findings to a recommendation  (slide 39)
-Open: Your R3 sheet  ·  Drive folder › 02_Practice_Pack › Source_Pack  ·  gemini.google.com
+Open: Your R3 sheet  ·  your downloaded folder › 02_Practice_Pack › Source_Pack  ·  gemini.google.com
 
 --- PROMPT 5 · options, confidence, AI interview (based on R-15)
 Role: strategy analyst at Setel. Decision: [which
