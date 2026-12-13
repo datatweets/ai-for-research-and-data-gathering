@@ -148,7 +148,7 @@ Rules: prefer official Malaysian sources (DOSM, JPJ, MITI, BNM, Hansard);
 say "NOT FOUND" rather than invent a citation; British English.
 
 ===== R-20  Turn a Deep Research report into a grounded notebook  (Gemini Deep Research → Export to Notebook)
-[In Gemini Deep Research: Share & Export → Export to Notebook]
+[In Gemini Deep Research: Share → Export to Notebook]
 Then in Gemini Notebook ask:
 "Which claims in this report rest on a single source? List them with the
 source and suggest how to corroborate each." 
@@ -191,21 +191,21 @@ build next in the app for EV drivers?"
 ===== Exercise 2 · Deep Research + one verified fact  (slide 18)
 Open: Drive folder › 02_Practice_Pack › R3_Evidence_Ledger  ·  gemini.google.com
 
---- R-05 (Deep Research, step 1)
-Research question: [your question from Exercise 1]
-Scope: Malaysia first; 2025-2026. Prefer
-government, regulator and primary sources; label
-vendor and media sources. Output: a 5-bullet
-summary, an evidence table (claim, source, date,
-strength), contradictions and evidence gaps.
-
---- R-03 (Temporary chat, step 2)
+--- R-03 (Temporary chat)
 What is the latest official figure for public EV
 charging points in Malaysia? Give the number, the
 "as of" date, the publication date, who reported it
 (organisation + document) and a direct link.
 Prefer government and primary sources. Then list
 other recent figures that differ and explain why.
+
+--- R-05 (Deep Research, started at the module opener)
+Research question: [your question from Exercise 1]
+Scope: Malaysia first; 2025-2026. Prefer
+government, regulator and primary sources; label
+vendor and media sources. Output: a 5-bullet
+summary, an evidence table (claim, source, date,
+strength), contradictions and evidence gaps.
 
 ===== Exercise 3 · Verify two claims  (slide 26)
 Open: Drive folder › 02_Practice_Pack › Source_Pack › S3, S4, S5  ·  your R3 sheet
@@ -266,9 +266,9 @@ Max 400 words. Cite source IDs.
 ===== Exercise 6 · Write your brief in Google Docs  (slide 43)
 Open: Drive folder › 02_Practice_Pack › R4_Insight_Brief_Template  ·  your R3 sheet
 
---- R-21 (Gemini in Google Docs)
-Using @R3_Evidence_Ledger, draft a one-page insight
-brief for the Head of EV: 1) Decision & question
+--- R-21 (in the ✦ Gemini panel, after @ → your R3 sheet)
+draft a one-page insight brief for the Head of
+EV: 1) Decision & question
 2) Recommendation (verb first) 3) Three insights:
 sentence → evidence (number + ledger ID) → so-what
 4) Confidence & what we don't know 5) Options
@@ -283,9 +283,9 @@ me what to fix: issue | where | fix.
 My brief: [paste]
 
 ===== Exercise 7 · Build your Research Assistant (Gem)  (slide 44)
-Open: gemini.google.com  ·  your R3 sheet (optional)
+Open: gemini.google.com/gems/view  ·  Skills: gemini.google.com/customize/skills
 
---- R-19 (Gem instructions)
+--- R-19 (Gem or Skill instructions)
 You are my research assistant at Setel.
 Start every new task by interviewing me: ask ONE
 question at a time (max 3). Then:
