@@ -154,12 +154,7 @@ Then in Gemini Notebook ask:
 source and suggest how to corroborate each." 
 
 
-===== R-21  =AI() ledger fields  (Google Sheets: R3 saved as Google Sheets; type in a cell, then Generate and insert)
-=AI("Extract: number | as-of date | publisher. Write NOT FOUND if missing.", B5)
-=AI("Government, vendor, media or other? One word.", E5)
-Then open the source, check every field, and choose the grade A/B/C/X yourself.
-
-===== R-22  Draft the brief in Google Docs  (Gemini side panel in Google Docs: ✦ Gemini, top right)
+===== R-21  Draft the brief in Google Docs  (Gemini side panel in Google Docs: ✦ Gemini, top right)
 Using @R3_Evidence_Ledger, draft a one-page insight brief for [audience] with this
 structure: 1) Decision & question 2) Recommendation (verb first) 3) Three insights:
 sentence → evidence (number + ledger ID) → so-what 4) Confidence & what we don't
@@ -167,3 +162,136 @@ know 5) Options considered 6) Next step with owner & date. Use ONLY rows graded
 A–C. Max 350 words. British English.
 Follow-ups: "What is the recommendation? What would a sceptical CFO say is missing?"
             "List every number in this brief with its ledger ID. Mark any without one."
+
+
+#################################################################
+EXERCISE PROMPTS — READY TO RUN (the same text as on the hands-on slides)
+Track A is filled in. Track B: change the [brackets] and the topic words.
+#################################################################
+
+===== Exercise 1 · Scope your question & evidence plan  (slide 10)
+Open: Drive folder › 02_Practice_Pack › R1_Research_Brief_EV_Charging  ·  gemini.google.com
+
+--- R-01
+My manager asked: "EV is growing fast. What should
+we build next in the app for EV drivers?"
+Decision: which 2-3 EV improvements to fund in the
+2027 plan (owner: Head of EV, due Jan).
+1. Rewrite as ONE focused research question.
+2. Break into 4-6 sub-questions.
+3. For each: evidence needed, best source types,
+   and what result would change the decision.
+4. List what is OUT of scope.
+Ask me up to 3 clarifying questions first.
+
+--- R-02 (same chat)
+Now create an evidence plan table for my question:
+Sub-question | Evidence needed | Minimum quality
+(A official, B credible secondary, C signal only) |
+Where to look | How I will verify it.
+Add a row: what evidence would prove me wrong?
+
+===== Exercise 2 · Gather 3 public facts into your ledger  (slide 18)
+Open: Drive folder › 02_Practice_Pack › R3_Evidence_Ledger  ·  gemini.google.com
+
+--- R-03
+What is the latest official figure for public EV
+charging points in Malaysia? Give the number, the
+"as of" date, the publication date, who reported it
+(organisation + document) and a direct link.
+Prefer government and primary sources; label media
+and vendor sources. Then list other recent figures
+that differ and explain why, in a table.
+
+--- Then
+Repeat for: EV sales or registrations in 2025,
+and the national charging-point target.
+
+===== Exercise 3 · Verify five claims  (slide 26)
+Open: Drive folder › 02_Practice_Pack › Source_Pack › S3, S4, S5  ·  your R3 sheet
+
+--- R-09
+Fact-check: "[paste one claim from S3, S4 or S5]".
+Stop: what exactly is claimed (number, period,
+definition)? Investigate: who published it, and
+what is their interest? Find better coverage: what
+do 2-3 independent official sources say? Trace:
+the original data and its "as of" date.
+Verdict: Verified / Partly true / Misleading /
+False / Unverifiable, with links.
+
+--- R-08 (for a cited report)
+This claim cites a source: "[claim + citation]".
+Does the source exist? Give title, publisher, date,
+URL and the exact passage. If you cannot find it,
+say "NOT FOUND". Do not guess or substitute.
+
+===== Exercise 4 · Build your claims matrix  (slide 33)
+Open: Drive folder › 02_Practice_Pack › Source_Pack (S1–S6)  ·  notebook.google.com
+
+--- R-11
+Compare sources S1-S6 on: customer pain points,
+usage trend, competitor features, partner claims,
+evidence quality. Return a matrix: Dimension | what
+each source says (cited) | agree / partly / conflict
+| strongest source | gap. Finish with the 3 findings
+supported by at least two independent sources.
+
+--- R-12
+Sources disagree on [metric]: [A, source] vs
+[B, source]. List every possible reason (definition,
+scope, period, sample, error). Which is most likely,
+and what single check would settle it?
+
+--- R-13
+Using only the selected sources, summarise what we
+know about EV drivers' charging problems in 5 bullets,
+each with source IDs and High/Medium/Low confidence.
+Then list 3 things the sources do NOT tell us.
+
+===== Exercise 5 · From findings to a recommendation  (slide 39)
+Open: Your R3 sheet  ·  Drive folder › 02_Practice_Pack › Source_Pack  ·  gemini.google.com
+
+--- R-14
+For each finding, climb the ladder: Observation →
+Insight → Implication for Setel → Possible action →
+What would make this wrong?
+Findings: [paste your 3 robust findings + IDs]
+
+--- R-15
+Role: strategy analyst at Setel. Decision: which
+2-3 EV improvements to fund in 2027. Treat S3 as
+vendor (biased), S4 as second-hand, S5 as unverified
+AI output. Verified facts: [paste ledger rows].
+1. Give 3 options with trade-offs (impact, effort,
+   partner dependency, evidence strength).
+2. Recommend one; confidence High/Medium/Low + why.
+3. Pre-mortem: it is Dec 2027 and it failed. Why?
+4. The 3 evidence gaps that matter most + cheapest
+   test. Max 400 words. Cite source IDs.
+
+--- R-16
+Then: list every assumption behind it | evidence |
+risk if wrong (H/M/L) | cheap test. Sort by risk.
+
+===== Exercise 6 · Write your one-page brief in Google Docs  (slide 43)
+Open: Drive folder › 02_Practice_Pack › R4_Insight_Brief_Template  ·  your R3 sheet
+
+--- R-21 (Gemini in Google Docs)
+Using @R3_Evidence_Ledger, draft a one-page insight
+brief for the Head of EV: 1) Decision & question
+2) Recommendation (verb first) 3) Three insights:
+sentence → evidence (number + ledger ID) → so-what
+4) Confidence & what we don't know 5) Options
+considered 6) Next step, owner, date. Use ONLY rows
+graded A–C. Max 350 words. British English.
+
+--- Follow-up (same panel)
+List every number in this brief with its ledger
+ID. Mark any number without one.
+
+--- R-18 (in a new Temporary chat)
+Review this brief as a demanding Head of Strategy.
+Does every claim map to a ledger ID? Is any claim
+stronger than its evidence? Is the confidence level
+honest? Return: issue | where | fix.

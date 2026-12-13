@@ -48,7 +48,7 @@ main reason? List any drift.
 | Item | Entry |
 |---|---|
 | Research window | e.g. 14 Dec 2026, 14:10–17:20 |
-| Tools used (and mode) | e.g. Gemini Temporary chat; Gemini Deep Research (plan edited); Gemini Notebook; =AI() in Google Sheets; Gemini side panel in Google Docs |
+| Tools used (and mode) | e.g. Gemini Temporary chat; Gemini Deep Research (plan edited); Gemini Notebook; Gemini side panel in Google Docs |
 | Key prompts | RA-03, RA-09, RA-12 (paste or reference) |
 | Public figures and their "as of" dates | E1 …, E2 … |
 | Sources excluded and why | e.g. S5 "42%" (grade X, citation not found) |

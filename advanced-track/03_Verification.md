@@ -1,7 +1,7 @@
 
 # Module 3 (Advanced): atomic claims and citation forensics
 
-**Runs alongside:** Core Exercise 3 (12 min, pairs) · **Uses:** S3, S4, S5, R3 ledger · **Output:** atomic-claim table + citation forensics verdict + ledger rows
+**Runs alongside:** Core Exercise 3 (12 min) · **Uses:** S3, S4, S5, R3 ledger · **Output:** atomic-claim table + citation forensics verdict + ledger rows
 
 ## The technique
 
@@ -11,7 +11,7 @@ Core participants give each claim one verdict. But most real claims are **bundle
 2. **Citation forensics.** When a source cites a report ("MIDA EV Outlook 2026, p.14"), test in order: does the **publisher** exist and publish this kind of report? Does the **document** exist? Does the **page / passage** exist? Does it say **this exact thing**? Each "no" is a stronger signal of fabrication.
 3. **Plausibility check.** Before searching, ask whether the number is even **possible**, given figures you have already verified. This takes 30 seconds and often settles the claim.
 
-## The challenge (12 min, pairs: one decomposes, one verifies)
+## The challenge (12 min, on your own: decompose first, then verify)
 
 **Step 1: Decompose (4 min).**
 

@@ -2,14 +2,14 @@
 
 Participant materials for a 3.5-hour hands-on workshop on using AI tools to scope research, discover and verify sources, synthesise multiple documents, and turn evidence into a decision-ready brief.
 
-**Tools you use:** Gemini (chat, Temporary chat, Deep Research), Gemini Notebook, Google Sheets (=AI()), Gemini in Google Docs (side panel). Perplexity appears as a short trainer demo.
+**Tools you use:** Gemini (chat, Temporary chat, Deep Research), Gemini Notebook, Google Sheets, Gemini in Google Docs (side panel). Perplexity appears as a short trainer demo.
 **Case study:** EV charging app strategy (all documents and data are synthetic)
 
 ## Contents
 
 | Folder | What's inside |
 |---|---|
-| `participant-materials/` | Joining instructions, Secure AI use card, illustrated participant workbook, prompt library (R-01 to R-22, also as copy-paste `.txt`), source validation checklist (SIFT, evidence grades A/B/C/X) |
+| `participant-materials/` | Start Here page, joining instructions, Secure AI use card, illustrated participant workbook, prompt library (R-01 to R-21, plus ready-to-run exercise prompts, also as copy-paste `.txt`), source validation checklist (SIFT, evidence grades A/B/C/X) |
 | `slides/` | Workshop slide deck (PDF) |
 | `practice-pack/` | Research brief, evidence ledger template (`.xlsx`), insight brief template (`.docx`), and `source-pack/` with six synthetic documents (S1-S6) to analyse |
 | [`advanced-track/`](advanced-track/) | Harder challenges for every module, for participants who already prompt fluently (prompts RA-01 to RA-17) |
@@ -28,7 +28,7 @@ Every module has a **Core** exercise (in the participant workbook) and an **Adva
 | Module | Core | Advanced |
 |---|---|---|
 | 1. Scoping and evidence plan | Research question + evidence plan | Hypothesis tree, kill criteria, value of information |
-| 2. Source discovery | Three public facts in your ledger, with =AI() | Three-tool triangulation, bilingual operator search, date audit |
+| 2. Source discovery | Three public facts in your ledger | Three-tool triangulation, bilingual operator search, date audit |
 | 3. Verification and credibility | Verify five claims | Atomic-claim decomposition and citation forensics |
 | 4. Multi-document synthesis | Findings + one contradiction | Trap hunt with no hints, contradiction matrix, weighted evidence |
 | 5. Insights and recommendations | Recommendation + confidence | Fermi sizing, flip test, hostile review |
@@ -36,7 +36,9 @@ Every module has a **Core** exercise (in the participant workbook) and an **Adva
 
 ## Before you start
 
-Read `participant-materials/C2_Joining_Instructions.pdf` and the one-page `C2_Secure_AI_Use_Card.pdf`, then save `practice-pack/R3_Evidence_Ledger.xlsx` as a Google Sheet and upload the `practice-pack/source-pack/` PDFs into Gemini Notebook as instructed in the workbook. Open `model-answers/` only after you have built your own ledger and brief.
+**New to GitHub?** Use the Google Drive folder from your invitation instead: it has the same workshop files. To download here, click a file, then the download button (↓) at the top right.
+
+Start with `participant-materials/00_Start_Here.pdf`. Read `participant-materials/C2_Joining_Instructions.pdf` and the one-page `C2_Secure_AI_Use_Card.pdf`, then save `practice-pack/R3_Evidence_Ledger.xlsx` as a Google Sheet and upload the `practice-pack/source-pack/` PDFs into Gemini Notebook as instructed in the workbook. Open `model-answers/` only after you have built your own ledger and brief.
 
 ## Safe-use note
 

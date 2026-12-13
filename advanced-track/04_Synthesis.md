@@ -1,7 +1,7 @@
 
 # Module 4 (Advanced): trap hunt, structured matrix, weighted evidence
 
-**Runs alongside:** Core Exercise 4 (15 min, breakouts) · **Uses:** S1–S6, your ledger · **Output:** trap list + contradiction matrix + 3 weighted findings
+**Runs alongside:** Core Exercise 4 (18 min) · **Uses:** S1–S6, your ledger · **Output:** trap list + contradiction matrix + 3 weighted findings
 
 ## The technique
 
@@ -11,7 +11,7 @@ Core participants find 3 findings supported by at least two sources. Advanced pa
 2. **Structured extraction.** Instead of asking for a summary, make the model fill a **fixed schema** for every source: the same fields, every time. Gaps and conflicts become visible, and you can't be swayed by whichever source sounds most confident.
 3. **Weighted evidence.** "Supported by two sources" isn't enough if both are grade C. Score each finding by the **grade** of its support, and require at least one A or B source for any finding that drives the recommendation.
 
-## The challenge (15 min, breakout groups of 2–3)
+## The challenge (18 min, on your own)
 
 **Step 1: Human-first trap hunt (5 min). No AI.** Read S1–S6 yourselves. For each source, write the **single biggest reason to distrust it** and the **single most useful fact in it**. Divide the sources between you, then swap.
 

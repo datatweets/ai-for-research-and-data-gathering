@@ -1,7 +1,7 @@
 
 # Module 2 (Advanced): three-tool triangulation and bilingual operator search
 
-**Runs alongside:** Core Exercise 2 (12 min) · **Uses:** R3 ledger · **Output:** triangulation table + 3 ledger rows with "as of" dates + a search log
+**Runs alongside:** Core Exercise 2 (15 min) · **Uses:** R3 ledger · **Output:** triangulation table + 3 ledger rows with "as of" dates + a search log
 
 ## The technique
 
@@ -11,7 +11,7 @@ Core participants find three public facts with one tool. Advanced participants *
 2. **Operator and bilingual search.** Many official Malaysian figures first appear in **Bahasa Malaysia** (Hansard answers, ministry statements) or in **PDFs on .gov.my sites**. AI search tools under-weight these sources. Your own Google search with operators often reaches the primary source faster than any AI.
 3. **Search log.** Record what you searched, where, when, and what you found. It makes your research **reproducible**: someone else can repeat it. It also stops you re-running the same search.
 
-## The challenge (12 min)
+## The challenge (15 min)
 
 **Step 1: Same prompt, three tools (4 min).** Paste RA-03 into **Gemini (Temporary chat)**, **Gemini Deep Research (if time is short, read its plan and first sources)** and **Gemini Notebook → Search the web for new sources (Fast Research)**.
 
@@ -62,15 +62,16 @@ Add your final figures to **R3** with *both* dates (data "as of" and published),
 | Time | Tool / engine | Query | Useful result? | Note |
 |---|---|---|---|---|
 
-**Step 4: Date audit with =AI() (2 min).** Open R3 saved as Google Sheets (File → Save as Google Sheets). Paste the source sentence behind each of your three answers into column B. Core participants use =AI() to split number, date and publisher (R-21). You add one more column: is the date in each sentence the **data date** or the **publication date**?
+**Step 4: Date audit (2 min).** Paste the source sentence behind each of your three answers into a new Gemini Temporary chat. Core participants note the number, date and publisher by hand. You add one more check: is the date in each sentence the **data date** or the **publication date**?
 
 ```text
-RA-17  DATE AUDIT                       (Google Sheets: type in a cell, then Generate and insert)
-=AI("Is the date in this sentence the 'as of' date of the data, or the date
-it was published? Answer DATA, PUBLICATION or UNCLEAR, then quote the date.", B5)
+RA-17  DATE AUDIT                       (Gemini Temporary chat)
+For each sentence below: is the date the 'as of' date of the data, or the
+date it was published? Answer DATA, PUBLICATION or UNCLEAR, then quote the date.
+[paste the three source sentences, one per line]
 ```
 
-Every UNCLEAR is a row to trace before it goes in the brief. Then check every DATA verdict against the source yourself: the formula reads words, it does not know the data. =AI() can use Google Search, so treat its output like any AI citation.
+Every UNCLEAR is a row to trace before it goes in the brief. Then check every DATA verdict against the source yourself: the AI reads words, it does not know the data. Treat its output like any AI citation: a lead to check.
 
 ## Success criteria
 
