@@ -35,7 +35,7 @@ Every module has a **Core** exercise (in the participant workbook) and an **Adva
 | 6. Applied research brief | A short brief in Google Docs; every number checked against its ledger ID (Prompt 6B); AI-manager review | Ledger-linked, reproducible, self-scored brief |
 | 7. Your Research Assistant | Build a Gemini Gem (or Skill) with Prompt 7 | Same for everyone |
 
-The live prompts are named **Prompt 1, 2A, 2B … 7**; each says which library prompt (R-01 to R-21) it is based on. **Track A** pastes them as they are; **Track B** changes only the words in [brackets].
+The live prompts are named **Prompt 1, 2A, 2B … 7**; each says which library prompt (R-01 to R-21) it is based on. **Track A** pastes them as they are; **Track B** changes only the words in [brackets]. When Gemini interviews you (Prompts 1, 5, 6C and your Gem), the Workshop Hub has **ready replies** for every question. Don't know an answer? Type: *I don't know yet. Make a reasonable assumption, label it ASSUMPTION, and continue.*
 
 ## Before you start
 

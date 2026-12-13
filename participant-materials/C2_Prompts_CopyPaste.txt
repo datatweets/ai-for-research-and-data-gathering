@@ -1,5 +1,6 @@
 AI for Research & Data Gathering — copy-paste prompts (Setel, Dec 2026)
 Replace [brackets]. Public/synthetic/approved data only.
+Gemini asks you questions back? Ready replies for every AI interview: see "STUCK IN AN AI INTERVIEW?" in the Exercise prompts section at the end.
 
 ===== R-01  Scope coach: from vague request to research question  (Gemini)
 My manager asked: "[paste the original request]".
@@ -167,6 +168,10 @@ Follow-ups: "What is the recommendation? What would a sceptical CFO say is missi
 #################################################################
 EXERCISE PROMPTS — READY TO RUN (the same text as on the hands-on slides and in the Workshop Hub)
 Track A is filled in. Track B: change the [brackets] and the topic words.
+
+STUCK IN AN AI INTERVIEW? Gemini may ask its questions in a different order or with different words. Match the topic of its question, not the number. Type the reply, or say it in your own words.
+  Don't know the answer?  Type: I don't know yet. Make a reasonable assumption, label it ASSUMPTION, and continue.
+  Want to stop the questions?  Type: Stop the interview. List your assumptions and give me the result now.
 #################################################################
 
 ===== Exercise 1 · Let Gemini interview you, then scope your question  (slide 10)
@@ -188,11 +193,27 @@ research yet. Then give me:
 My request: "[EV is growing fast. What should we
 build next in the app for EV drivers?]"
 
+--- READY REPLIES · Prompt 1 interview (Track A). Track B: answer for your own topic.
+  ▸ The decision / what the app does today
+    Type: We need to decide which two or three EV charging app improvements to fund in the 2027 plan. The goal is to increase successful in-app charging sessions. Today drivers use the app to find chargers and start a session on our partner networks.
+  ▸ Who decides, by when, the audience
+    Type: The Head of EV Charging decides and is the audience. The planning decision is due in January 2027. Focus on Malaysia.
+  ▸ Constraints (budget, hardware, partners, data)
+    Type: Software changes in the app only, no new charger hardware. We keep our existing charging partners. Use only public evidence and the training documents S1–S6, which are synthetic. No real customer data. Budget and team size are unknown: list them as assumptions.
+  ▸ Success / what the output should be
+    Type: Success means more charging sessions that start and finish in the app. The output is a one-page insight brief with 2–3 recommendations, plus an evidence ledger.
+  ▸ What we already know / which data we have
+    Type: We have app analytics (S1), a survey of 612 current EV users (S2), a partner pitch (S3), a staff newsletter (S4), an AI-generated summary (S5) and a competitor scan (S6). Treat them all as unverified.
+  ▸ After 2 or 3 answers, to get the plan
+    Type: Please continue with the plan.
+
 ===== Exercise 2 · Deep Research + one verified fact  (slide 18)
 Open: Drive folder › 02_Practice_Pack › R3_Evidence_Ledger  ·  gemini.google.com
 
 --- PROMPT 2A · Deep Research, started at the module opener (based on R-05)
-Research question: [your question from Exercise 1]
+Research question: [Which app improvements would
+most increase successful in-app charging sessions
+among EV drivers in Malaysia in 2027?]
 Scope: [Malaysia first; 2025-2026]. Prefer
 government, regulator and primary sources; label
 vendor and media sources. Output: a 5-bullet
@@ -207,11 +228,18 @@ charging points in Malaysia]? Give the number, the
 Prefer government and primary sources. Then list
 other recent figures that differ and explain why.
 
+--- IF DEEP RESEARCH ASKS SOMETHING
+  ▸ It shows a research plan
+    Type: Do nothing: it starts by itself in about a minute (or click Start research).
+  ▸ It asks a question before the plan
+    Type: Malaysia first, 2025–2026, public sources only. Please start the research.
+
 ===== Exercise 3 · Verify two claims  (slide 26)
 Open: Drive folder › 02_Practice_Pack › Source_Pack › S3, S4, S5  ·  your R3 sheet
 
 --- PROMPT 3A · claim check (based on R-09)
-Fact-check: "[paste the claim]".
+Fact-check: "[There are over 10,000 public EV
+chargers in Malaysia now (Oct 2026).]"
 Stop: what exactly is claimed (number, period,
 definition)? Investigate: who published it, and
 what is their interest? Find better coverage: what
@@ -221,10 +249,28 @@ Verdict: Verified / Partly true / Misleading /
 Implausible forecast / False / Unverifiable.
 
 --- PROMPT 3B · stretch: trace the MIDA citation (based on R-08)
-This claim cites a source: "[claim + citation]".
+This claim cites a source: "[42% of EV drivers
+abandon a charging app after a single failed
+session (MIDA EV Outlook 2026 report, p.14)]".
 Does the source exist? Give title, publisher, date,
 URL and the exact passage. If you cannot find it,
 say "NOT FOUND". Do not guess or substitute.
+
+--- PROMPT 3A · claim 2 (S5), ready to paste
+Fact-check: "[According to the MIDA EV Outlook
+2026 report (p.14), 42% of EV drivers abandon a
+charging app after a single failed session.]"
+Stop: what exactly is claimed (number, period,
+definition)? Investigate: who published it, and
+what is their interest? Find better coverage: what
+do 2-3 independent official sources say? Trace:
+the original data and its "as of" date.
+Verdict: Verified / Partly true / Misleading /
+Implausible forecast / False / Unverifiable.
+
+--- IF GEMINI ASKS SOMETHING
+  ▸ “Shall I search the web?” / “Which source?”
+    Type: Yes. Search the web, prefer official Malaysian sources, and give the verdict with links.
 
 ===== Exercise 4 · Gemini Notebook masterclass: compare six documents  (slide 33)
 Open: Drive folder › 02_Practice_Pack › Source_Pack (S1–S6)  ·  notebook.google.com
@@ -264,6 +310,43 @@ verified facts: [paste your R3 rows]
 4. Pre-mortem: it is Dec 2027 and it failed. Why?
 Max 400 words. Cite source IDs.
 
+--- PROMPT 5 · Track A, ready to paste (verified rows from the model ledger)
+Role: strategy analyst at Setel. Decision: [which
+2-3 EV improvements to fund in 2027].
+First interview me: ask up to 3 questions, ONE at
+a time, about budget, timeline and partners.
+Then use the attached [S1-S6 (S3 = vendor, S4 =
+second-hand, S5 = unverified AI output)] and my
+verified facts:
+E1 BEV sales 30,848 in 2025 (MAA, grade B);
+E2 7,341 public charge points, 30 Sep 2026
+(Hansard, A); E4 target 30,000 by 2030 (B);
+E5 31% of EV complaints: charger shown
+available but occupied (S1, B); E6 61% say
+wrong availability info is the #1 frustration,
+74% use 2+ apps (S2, opt-in sample, C);
+E7 Setel status covers 2 of 4 networks; 3 of 4
+rivals show the price first (S6, B); E9 failed
+starts 5.1% → 6.8%, price unclear in 18% of
+complaints (S1, B).
+1. 3 options with trade-offs (impact, effort,
+   partner dependency, evidence strength).
+2. Recommend one; confidence High/Medium/Low + why.
+3. Label each claim: fact, interpretation or
+   proven cause.
+4. Pre-mortem: it is Dec 2027 and it failed. Why?
+Max 400 words. Cite source IDs.
+
+--- READY REPLIES · Prompt 5 interview (Track A, invented for training). Track B: your own answers.
+  ▸ Budget
+    Type: Assume two app squads for 2027 and no hardware spend. This is an assumption for training.
+  ▸ Timeline
+    Type: Decision in January 2027. The first improvement goes live by mid-2027. We review the results in December 2027.
+  ▸ Partners
+    Type: We roam on four charging networks today. VoltWay (S3) wants an exclusive deal; nothing is agreed. We don't know yet if partners can share live charger status.
+  ▸ Anything else
+    Type: I don't know yet. Make a reasonable assumption, label it ASSUMPTION, and continue.
+
 ===== Exercise 6 · Write your brief in Google Docs  (slide 43)
 Open: Drive folder › 02_Practice_Pack › R4_Insight_Brief_Template  ·  your R3 sheet
 
@@ -285,7 +368,19 @@ Act as my manager, [the Head of EV]. Read my brief
 below. Ask me the 3 hardest questions, ONE at a
 time, and wait for my answer each time. Then tell
 me what to fix: issue | where | fix.
-My brief: [paste]
+My brief: [paste your brief from the Doc]
+
+--- READY REPLIES · Prompt 6C, your AI manager (Track A). Answer from your ledger; use the ID.
+  ▸ “Why not the VoltWay exclusive deal?”
+    Type: Its market claims failed our checks: “1 million EVs by 2027” against 30,848 BEV sales in 2025 (E1), and “20,000 chargers by end-2026” against 7,341 (E2). Also 74% of our drivers use two or more apps (S2), so exclusivity narrows their choice.
+  ▸ “How confident are you? Can we trust the survey?”
+    Type: Medium. The survey is opt-in and covers only current users (S2), but the complaint data (S1) and the competitor scan (S6) point the same way.
+  ▸ “What will it cost? Who owns it? By when?”
+    Type: It is not costed yet. Next step: a 6-week test with two networks, owned by the EV squad, with results by 31 March 2027.
+  ▸ “What if partners cannot share live status?”
+    Type: That is our biggest risk. The test checks it first. The fallback is driver reports in the app.
+  ▸ Any question you cannot answer
+    Type: I don't know yet. I will add it to “what we don't know” and test it. Please ask your next question.
 
 ===== Exercise 7 · Build your Research Assistant (Gem)  (slide 44)
 Open: gemini.google.com/gems/view  ·  Skills: gemini.google.com/customize/skills
@@ -303,3 +398,13 @@ question at a time (max 3). Then:
 6) end with confidence, gaps and the cheapest test.
 Prefer DOSM, JPJ, MITI, BNM and Hansard.
 British English.
+
+--- TEST YOUR GEM · type this first, then the replies (Track A)
+  ▸ First message to your Gem
+    Type: Interview me about my next research task: our Head of EV Charging asks whether we should add charger reservations to the app in 2027.
+  ▸ The decision / who / when
+    Type: Decision: fund reservations in 2027, yes or no. The Head of EV Charging decides in January 2027.
+  ▸ Audience and output
+    Type: The Head of EV Charging. A one-page brief with a clear yes or no.
+  ▸ Constraints
+    Type: Malaysia, 2025–2026, public sources and S1–S6 only. No real customer data.
