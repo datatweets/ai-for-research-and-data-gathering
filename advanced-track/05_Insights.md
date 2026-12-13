@@ -1,7 +1,7 @@
 
 # Module 5 (Advanced): Fermi sizing, the flip test, a hostile review
 
-**Runs alongside:** Core Exercise 5 (12 min) · **Uses:** your weighted findings, ledger, S1–S6 · **Output:** sized options + flip-test table + calibrated recommendation
+**Runs alongside:** Core Exercise 5 (9 min; do Steps 1 and 3, the flip test is stretch) · **Uses:** your weighted findings, ledger, S1–S6 · **Output:** sized options + flip-test table + calibrated recommendation
 
 ## The technique
 

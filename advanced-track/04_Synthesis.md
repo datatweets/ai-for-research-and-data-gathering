@@ -1,7 +1,7 @@
 
 # Module 4 (Advanced): trap hunt, structured matrix, weighted evidence
 
-**Runs alongside:** Core Exercise 4 (18 min) · **Uses:** S1–S6, your ledger · **Output:** trap list + contradiction matrix + 3 weighted findings
+**Runs alongside:** Core Exercise 4 (26 min) · **Uses:** S1–S6, your ledger · **Output:** trap list + contradiction matrix + 3 weighted findings
 
 ## The technique
 

@@ -1,7 +1,7 @@
 
 # Module 3 (Advanced): atomic claims and citation forensics
 
-**Runs alongside:** Core Exercise 3 (12 min) · **Uses:** S3, S4, S5, R3 ledger · **Output:** atomic-claim table + citation forensics verdict + ledger rows
+**Runs alongside:** Core Exercise 3 (7 min on your own; finish Step 2 after class if needed) · **Uses:** S3, S4, S5, R3 ledger · **Output:** atomic-claim table + citation forensics verdict + ledger rows
 
 ## The technique
 

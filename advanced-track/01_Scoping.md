@@ -1,7 +1,7 @@
 
 # Module 1 (Advanced): hypothesis tree, kill criteria, value of information
 
-**Runs alongside:** Core Exercise 1 (9 min) · **Uses:** R1 research brief · **Output:** hypothesis tree + kill criteria + ranked evidence plan
+**Runs alongside:** Core Exercise 1 (8 min) · **Uses:** R1 research brief · **Output:** hypothesis tree + kill criteria + ranked evidence plan
 
 ## The technique
 

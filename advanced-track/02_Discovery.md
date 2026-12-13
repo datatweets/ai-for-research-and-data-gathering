@@ -1,7 +1,7 @@
 
 # Module 2 (Advanced): three-tool triangulation and bilingual operator search
 
-**Runs alongside:** Core Exercise 2 (15 min) · **Uses:** R3 ledger · **Output:** triangulation table + 3 ledger rows with "as of" dates + a search log
+**Runs alongside:** Core Exercise 2 (22 min) · **Uses:** R3 ledger · **Output:** triangulation table + 3 ledger rows with "as of" dates + a search log
 
 ## The technique
 

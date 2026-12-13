@@ -29,12 +29,14 @@
 
 | Module | Core exercise | Advanced challenge | Time |
 |---|---|---|---|
-| 1. Scoping | Research question + evidence plan | **B1: Hypothesis tree, kill criteria and value of information** | 9 min |
-| 2. Discovery | Add 3 public facts to R3 | **B2: Three-tool triangulation, a bilingual operator search and a date audit** | 15 min |
-| 3. Verification | Verify 5 claims | **B3: Atomic-claim decomposition and citation forensics** | 12 min |
-| 4. Synthesis | 3 findings + 1 contradiction | **B4: Trap hunt with no hints, a structured matrix and weighted evidence** | 18 min |
-| 5. Insights | Recommendation + confidence | **B5: Fermi sizing, a flip test and a hostile review** | 12 min |
-| 6. Applied brief | Write the brief in Google Docs | **B6: Ledger-linked brief, reproducibility appendix and self-scoring** | 15 min |
+| 1. Scoping | Let Gemini interview you, then one focused question | **B1: Hypothesis tree, kill criteria and value of information** | 8 min |
+| 2. Discovery | Your own Deep Research run + one verified fact in R3 | **B2: Three-tool triangulation, a bilingual operator search and a date audit** | 22 min |
+| 3. Verification | Verify 2 claims | **B3: Atomic-claim decomposition and citation forensics** | 7 min + 1 together |
+| 4. Synthesis | Gemini Notebook masterclass: own notebook, one finding in R3 | **B4: Trap hunt with no hints, a structured matrix and weighted evidence** | 26 min |
+| 5. Insights | One recommendation + confidence, after an AI interview | **B5: Fermi sizing, a flip test and a hostile review** | 9 min |
+| 6. Applied brief | Short brief in Google Docs, every number traced | **B6: Ledger-linked brief, reproducibility appendix and self-scoring** | 16 min |
+
+**Times changed on 13 Dec.** Exercise 3 is now shorter (7 minutes on your own): do B3 Steps 1 and 3 in class and finish Step 2 afterwards. Exercises 2 and 4 are longer, so B2 and B4 fit with time to spare. **Exercise 7 (build your Gem)** is the same for everyone.
 
 Prompts in this track are coded **RA-01 to RA-17**. Each module file has the same parts: **technique, challenge, success criteria, stretch** and **traps seen in testing**.
 

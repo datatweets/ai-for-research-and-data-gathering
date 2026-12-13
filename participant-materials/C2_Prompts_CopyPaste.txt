@@ -172,7 +172,7 @@ Track A is filled in. Track B: change the [brackets] and the topic words.
 ===== Exercise 1 · Let Gemini interview you, then scope your question  (slide 10)
 Open: Drive folder › 02_Practice_Pack › R1_Research_Brief_EV_Charging  ·  gemini.google.com
 
---- R-01 (the AI interview)
+--- PROMPT 1 · the AI interview (based on R-01)
 Act as an experienced business research analyst.
 Interview me about my request. Ask ONE question
 at a time (max 5): the decision, who decides and
@@ -185,32 +185,32 @@ research yet. Then give me:
    and the best tool (Gemini, Deep Research or
    Gemini Notebook)
 4) what is OUT of scope.
-My request: "EV is growing fast. What should we
-build next in the app for EV drivers?"
+My request: "[EV is growing fast. What should we
+build next in the app for EV drivers?]"
 
 ===== Exercise 2 · Deep Research + one verified fact  (slide 18)
 Open: Drive folder › 02_Practice_Pack › R3_Evidence_Ledger  ·  gemini.google.com
 
---- R-03 (Temporary chat)
-What is the latest official figure for public EV
-charging points in Malaysia? Give the number, the
-"as of" date, the publication date, who reported it
-(organisation + document) and a direct link.
-Prefer government and primary sources. Then list
-other recent figures that differ and explain why.
-
---- R-05 (Deep Research, started at the module opener)
+--- PROMPT 2A · Deep Research, started at the module opener (based on R-05)
 Research question: [your question from Exercise 1]
-Scope: Malaysia first; 2025-2026. Prefer
+Scope: [Malaysia first; 2025-2026]. Prefer
 government, regulator and primary sources; label
 vendor and media sources. Output: a 5-bullet
 summary, an evidence table (claim, source, date,
 strength), contradictions and evidence gaps.
 
+--- PROMPT 2B · one official fact, Temporary chat (based on R-03)
+What is the latest official figure for [public EV
+charging points in Malaysia]? Give the number, the
+"as of" date, the publication date, who reported it
+(organisation + document) and a direct link.
+Prefer government and primary sources. Then list
+other recent figures that differ and explain why.
+
 ===== Exercise 3 · Verify two claims  (slide 26)
 Open: Drive folder › 02_Practice_Pack › Source_Pack › S3, S4, S5  ·  your R3 sheet
 
---- R-09
+--- PROMPT 3A · claim check (based on R-09)
 Fact-check: "[paste the claim]".
 Stop: what exactly is claimed (number, period,
 definition)? Investigate: who published it, and
@@ -220,7 +220,7 @@ the original data and its "as of" date.
 Verdict: Verified / Partly true / Misleading /
 Implausible forecast / False / Unverifiable.
 
---- R-08 (stretch: trace the MIDA citation)
+--- PROMPT 3B · stretch: trace the MIDA citation (based on R-08)
 This claim cites a source: "[claim + citation]".
 Does the source exist? Give title, publisher, date,
 URL and the exact passage. If you cannot find it,
@@ -229,17 +229,18 @@ say "NOT FOUND". Do not guess or substitute.
 ===== Exercise 4 · Gemini Notebook masterclass: compare six documents  (slide 33)
 Open: Drive folder › 02_Practice_Pack › Source_Pack (S1–S6)  ·  notebook.google.com
 
---- R-11 (comparison matrix)
-Compare sources S1-S6 on: customer pain points,
+--- PROMPT 4A · comparison matrix (based on R-11)
+Compare sources [S1-S6] on: [customer pain points,
 usage trend, competitor features, partner claims,
-evidence quality. Return a matrix: Dimension | what
-each source says (cited) | agree / partly / conflict
-| strongest source | gap. Finish with the 3 findings
-supported by at least two independent sources.
+evidence quality]. Return a matrix: Dimension |
+what each source says (cited) | agree / partly /
+conflict | strongest source | gap. Finish with the
+3 findings supported by at least two independent
+sources.
 
---- R-13 (after unticking S3 and S5)
+--- PROMPT 4B · after unticking S3 and S5 (based on R-13)
 Using only the selected sources, summarise what we
-know about EV drivers' charging problems in 5
+know about [EV drivers' charging problems] in 5
 bullets, each with source IDs and High/Medium/Low
 confidence. Then list 3 things the sources do NOT
 tell us.
@@ -247,13 +248,13 @@ tell us.
 ===== Exercise 5 · From findings to a recommendation  (slide 39)
 Open: Your R3 sheet  ·  Drive folder › 02_Practice_Pack › Source_Pack  ·  gemini.google.com
 
---- R-15 (with the AI interview)
-Role: strategy analyst at Setel. Decision: which
-2-3 EV improvements to fund in 2027.
+--- PROMPT 5 · options, confidence, AI interview (based on R-15)
+Role: strategy analyst at Setel. Decision: [which
+2-3 EV improvements to fund in 2027].
 First interview me: ask up to 3 questions, ONE at
 a time, about budget, timeline and partners.
-Then use the attached S1-S6 (S3 = vendor, S4 =
-second-hand, S5 = unverified AI output) and my
+Then use the attached [S1-S6 (S3 = vendor, S4 =
+second-hand, S5 = unverified AI output)] and my
 verified facts: [paste your R3 rows]
 1. 3 options with trade-offs (impact, effort,
    partner dependency, evidence strength).
@@ -266,17 +267,21 @@ Max 400 words. Cite source IDs.
 ===== Exercise 6 · Write your brief in Google Docs  (slide 43)
 Open: Drive folder › 02_Practice_Pack › R4_Insight_Brief_Template  ·  your R3 sheet
 
---- R-21 (in the ✦ Gemini panel, after @ → your R3 sheet)
-draft a one-page insight brief for the Head of
-EV: 1) Decision & question
+--- PROMPT 6A · in the ✦ Gemini panel, after @ → your R3 sheet (based on R-21)
+draft a one-page insight brief for [the Head of
+EV]: 1) Decision & question
 2) Recommendation (verb first) 3) Three insights:
 sentence → evidence (number + ledger ID) → so-what
 4) Confidence & what we don't know 5) Options
 considered 6) Next step, owner, date. Use ONLY rows
 graded A–C. Max 350 words. British English.
 
---- R-18 (your AI manager, in a new Temporary chat)
-Act as my manager, the Head of EV. Read my brief
+--- PROMPT 6B · the ledger check (same panel, required)
+List every number in this brief with its ledger ID.
+Mark any number without one.
+
+--- PROMPT 6C · your AI manager, new Temporary chat (based on R-18)
+Act as my manager, [the Head of EV]. Read my brief
 below. Ask me the 3 hardest questions, ONE at a
 time, and wait for my answer each time. Then tell
 me what to fix: issue | where | fix.
@@ -285,7 +290,7 @@ My brief: [paste]
 ===== Exercise 7 · Build your Research Assistant (Gem)  (slide 44)
 Open: gemini.google.com/gems/view  ·  Skills: gemini.google.com/customize/skills
 
---- R-19 (Gem or Skill instructions)
+--- PROMPT 7 · Gem or Skill instructions (based on R-19)
 You are my research assistant at Setel.
 Start every new task by interviewing me: ask ONE
 question at a time (max 3). Then:

@@ -25,14 +25,17 @@ Participant materials for a 3.5-hour hands-on workshop on using AI tools to scop
 
 Every module has a **Core** exercise (in the participant workbook) and an **Advanced** challenge (in `advanced-track/`). Both run in the same time slot on the same case, so you can choose your track module by module. Not sure which to follow? Take the 5-question self-check at the top of [`advanced-track/README.md`](advanced-track/README.md).
 
-| Module | Core | Advanced |
+| Module | Core (one main task; the rest is optional stretch) | Advanced |
 |---|---|---|
-| 1. Scoping and evidence plan | Research question + evidence plan | Hypothesis tree, kill criteria, value of information |
-| 2. Source discovery | Three public facts in your ledger | Three-tool triangulation, bilingual operator search, date audit |
-| 3. Verification and credibility | Verify five claims | Atomic-claim decomposition and citation forensics |
-| 4. Multi-document synthesis | Findings + one contradiction | Trap hunt with no hints, contradiction matrix, weighted evidence |
-| 5. Insights and recommendations | Recommendation + confidence | Fermi sizing, flip test, hostile review |
-| 6. Applied research brief | One-page brief in Google Docs | Ledger-linked, reproducible, self-scored brief |
+| 1. Scoping and evidence plan | Let Gemini interview you (Prompt 1), then one focused research question | Hypothesis tree, kill criteria, value of information |
+| 2. Source discovery | Your own Deep Research run (Prompt 2A) + one verified fact in your ledger (Prompt 2B) | Three-tool triangulation, bilingual operator search, date audit |
+| 3. Verification and credibility | Verify two claims (Prompt 3A) | Atomic-claim decomposition and citation forensics |
+| 4. Gemini Notebook masterclass | Your own notebook with S1–S6; one finding backed by two sources, added to your ledger | Trap hunt with no hints, contradiction matrix, weighted evidence |
+| 5. Insights and recommendations | One recommendation with a confidence level (Prompt 5 interviews you first) | Fermi sizing, flip test, hostile review |
+| 6. Applied research brief | A short brief in Google Docs; every number checked against its ledger ID (Prompt 6B); AI-manager review | Ledger-linked, reproducible, self-scored brief |
+| 7. Your Research Assistant | Build a Gemini Gem (or Skill) with Prompt 7 | Same for everyone |
+
+The live prompts are named **Prompt 1, 2A, 2B … 7**; each says which library prompt (R-01 to R-21) it is based on. **Track A** pastes them as they are; **Track B** changes only the words in [brackets].
 
 ## Before you start
 
