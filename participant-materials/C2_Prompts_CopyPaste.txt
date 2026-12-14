@@ -272,7 +272,7 @@ Implausible forecast / False / Unverifiable.
   ▸ “Shall I search the web?” / “Which source?”
     Type: Yes. Search the web, prefer official Malaysian sources, and give the verdict with links.
 
-===== Exercise 4 · Gemini Notebook masterclass: compare six documents  (slide 33)
+===== Exercise 4 · Your own notebook: compare six documents  (slide 33)
 Open: Your downloaded folder › 02_Practice_Pack › Source_Pack (S1–S6)  ·  notebook.google.com
 
 --- PROMPT 4A · comparison matrix (based on R-11)
@@ -347,7 +347,7 @@ Max 400 words. Cite source IDs.
   ▸ Anything else
     Type: I don't know yet. Make a reasonable assumption, label it ASSUMPTION, and continue.
 
-===== Exercise 6 · Write your brief in Google Docs  (slide 43)
+===== Exercise 6 · Write your one-page brief in Google Docs  (slide 43)
 Open: Drive folder › 02_Practice_Pack › R4_Insight_Brief_Template  ·  your R3 sheet
 
 --- PROMPT 6A · in the ✦ Gemini panel, after @ → your R3 sheet (based on R-21)
