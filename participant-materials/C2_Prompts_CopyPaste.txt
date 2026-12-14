@@ -408,3 +408,7 @@ British English.
     Type: The Head of EV Charging. A one-page brief with a clear yes or no.
   ▸ Constraints
     Type: Malaysia, 2025–2026, public sources and S1–S6 only. No real customer data.
+  ▸ The goal / what outcome we want
+    Type: The goal is more charging sessions that start and finish in the app. Reservations are only worth funding if they help with that.
+  ▸ The go/no-go bar / scope
+    Type: Go only if at least two of the four networks can support reservations through their API, and a pilot shows more completed in-app sessions. Budget is unknown: treat it as an assumption.
